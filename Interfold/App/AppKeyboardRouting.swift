@@ -449,6 +449,8 @@ enum ViewerInputBinding {
 }
 
 private struct ViewerInputLifecycle: ViewModifier {
+    /// Bumped by Viewer when scroll/key handler inputs change (avoids stale closures).
+    var handlerEpoch: UInt64
     var onNavigate: (Int) -> Bool
     var onClose: () -> Void
     var onOriginalSize: () -> Void
@@ -461,29 +463,36 @@ private struct ViewerInputLifecycle: ViewModifier {
     var onOriginalScrollZoom: (CGFloat) -> Bool
 
     func body(content: Content) -> some View {
+        // Refresh handler refs when epoch changes. `onAppear` alone would keep
+        // stale closures (e.g. `showsOriginalSize == false` after Z), so scroll
+        // kept navigating instead of zooming.
         content
-            .onAppear {
-                ViewerInputBinding.activate(
-                    onNavigate: onNavigate,
-                    onClose: onClose,
-                    onOriginalSize: onOriginalSize,
-                    onRevealInFinder: onRevealInFinder,
-                    onSearchInInternet: onSearchInInternet,
-                    onCopyMedia: onCopyMedia,
-                    onToggleImageDithering: onToggleImageDithering,
-                    onToggleHalftoneDots: onToggleHalftoneDots,
-                    onTogglePlayback: onTogglePlayback,
-                    onOriginalScrollZoom: onOriginalScrollZoom
-                )
-            }
+            .onAppear(perform: activate)
+            .onChange(of: handlerEpoch) { _, _ in activate() }
             .onDisappear {
                 ViewerInputBinding.deactivate()
             }
+    }
+
+    private func activate() {
+        ViewerInputBinding.activate(
+            onNavigate: onNavigate,
+            onClose: onClose,
+            onOriginalSize: onOriginalSize,
+            onRevealInFinder: onRevealInFinder,
+            onSearchInInternet: onSearchInInternet,
+            onCopyMedia: onCopyMedia,
+            onToggleImageDithering: onToggleImageDithering,
+            onToggleHalftoneDots: onToggleHalftoneDots,
+            onTogglePlayback: onTogglePlayback,
+            onOriginalScrollZoom: onOriginalScrollZoom
+        )
     }
 }
 
 extension View {
     func viewerInputMonitors(
+        handlerEpoch: UInt64,
         onNavigate: @escaping (Int) -> Bool,
         onClose: @escaping () -> Void,
         onOriginalSize: @escaping () -> Void = {},
@@ -497,6 +506,7 @@ extension View {
     ) -> some View {
         modifier(
             ViewerInputLifecycle(
+                handlerEpoch: handlerEpoch,
                 onNavigate: onNavigate,
                 onClose: onClose,
                 onOriginalSize: onOriginalSize,

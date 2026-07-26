@@ -222,13 +222,13 @@ enum DesignTokens {
     static let effectsColorStripKnobHeight: CGFloat = 4
     static let effectsColorPlaneKnobSize: CGFloat = 12
     static let effectsColorEyedropperHit: CGFloat = 58
-    /// Below Effects + Options chrome: 12 + 40 + 6.
+    /// Below Effects + Options chrome: 12 + 40 + 6 (settings stack under selected chip).
     static let effectsPanelTopInset: CGFloat = 58
-    /// Panel sits left of Effects chip (40) + gap + Options (40) + trailing inset.
+    /// Panel sits left of Effects + Options chips (Figma same row).
     static var effectsPanelTrailingInset: CGFloat {
         chromeCornerInset
             + 40 + chromeChipGap // Options
-            + 40 + chromeChipGap // Effects
+            + 40 + chromeChipGap // Effects + gap before panel
     }
 
     // MARK: Search (Figma Open search 4606:5842)

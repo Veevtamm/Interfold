@@ -28,6 +28,17 @@ struct ViewerView: View {
     /// Scroll delta → zoom factor (trackpad-friendly).
     private static let originalZoomScrollSensitivity: CGFloat = 0.015
 
+    /// Invalidates ViewerInputBinding closures when zoom / original-size / item change.
+    private var viewerInputHandlerEpoch: UInt64 {
+        var hasher = Hasher()
+        hasher.combine(showsOriginalSize)
+        hasher.combine(zoom)
+        hasher.combine(item.id)
+        hasher.combine(isMediaPlaying)
+        hasher.combine(session.effects.isEffectPreviewActive)
+        return UInt64(truncatingIfNeeded: hasher.finalize())
+    }
+
     private var settingsAnimation: Animation? {
         DesignTokens.uiEaseOut(
             duration: DesignTokens.panelFadeDuration,
@@ -149,8 +160,8 @@ struct ViewerView: View {
                 }
             }
             .overlay(alignment: .topTrailing) {
-                // Same row as Effects chip — trailing gutter must not steal chip hits
-                // (`.padding(.trailing)` would). Spacer is layout-only.
+                // Same row as chips (Figma). Trailing gutter is layout-only — never
+                // `.padding(.trailing)` (that steals Effects ✕ hits).
                 if session.isEffectsChromeOpen, session.chromeVisible {
                     HStack(alignment: .top, spacing: 0) {
                         EffectsChromePanel(
@@ -166,7 +177,7 @@ struct ViewerView: View {
                     .transition(.chromePanel(anchor: .topTrailing))
                 }
             }
-            // After panels so chips stay above exit/enter transitions.
+            // Chips above the panel overlay so Effects ✕ wins hit-testing.
             .overlay(alignment: .topTrailing) {
                 if session.chromeVisible {
                     HStack(spacing: DesignTokens.chromeChipGap) {
@@ -175,8 +186,18 @@ struct ViewerView: View {
                             isSelected: session.isEffectsChromeOpen,
                             selectedHoverSystemName: "xmark"
                         ) {
+                            if EffectsChipClickGate.shouldIgnoreButtonAction {
+                                return
+                            }
                             session.toggleEffects()
                         }
+                        .overlay {
+                            // AppKit monitor backup when same-row SwiftUI drops mouseDown.
+                            EffectsChipClickCatcher(isArmed: session.isEffectsChromeOpen) {
+                                session.toggleEffects()
+                            }
+                        }
+
                         ChromeShellButton(
                             systemName: "ellipsis",
                             isSelected: session.isViewerOptionsOpen,
@@ -230,6 +251,7 @@ struct ViewerView: View {
             .animation(settingsAnimation, value: session.isWindowFullScreen)
         }
         .viewerInputMonitors(
+            handlerEpoch: viewerInputHandlerEpoch,
             onNavigate: { delta in
                 session.showNeighbor(delta: delta)
             },
@@ -261,9 +283,17 @@ struct ViewerView: View {
                 }
             },
             onOriginalScrollZoom: { delta in
-                guard showsOriginalSize, item.kind != .video else { return false }
-                applyOriginalScrollZoom(delta)
-                return true
+                // Original-size canvas (Z) — scroll zooms; never neighbor-flip.
+                if showsOriginalSize, item.kind != .video, !session.effects.isEffectPreviewActive {
+                    applyOriginalScrollZoom(delta)
+                    return true
+                }
+                // Fit mode already magnified (pinch) — keep scrolling as zoom.
+                if item.kind == .image, zoom > 1 {
+                    applyFitScrollZoom(delta)
+                    return true
+                }
+                return false
             }
         )
         .onAppear {
@@ -545,6 +575,19 @@ struct ViewerView: View {
         zoom = next
         pan = newPan
         panAnchor = newPan
+    }
+
+    /// Fit-mode scroll zoom (after pinch). Floor at 1 — further scroll-out leaves zoom
+    /// mode so neighbor navigation can resume.
+    private func applyFitScrollZoom(_ delta: CGFloat) {
+        let factor = exp(delta * Self.originalZoomScrollSensitivity)
+        let next = min(Self.originalZoomMax, max(1, zoom * factor))
+        guard abs(next - zoom) > 0.0001 else { return }
+        zoom = next
+        if next <= 1 {
+            pan = .zero
+            panAnchor = .zero
+        }
     }
 
     private func refreshOriginalCursor() {
