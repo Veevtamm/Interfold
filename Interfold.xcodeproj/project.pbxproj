@@ -1,0 +1,747 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05D3BB5A0639179DF2EAF42E /* DropFolderOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53850DB8DCFA6F5E3176DEE5 /* DropFolderOverlay.swift */; };
+		07DBF40638C239DCD7BB48FD /* ImageDitheringSettingsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3F3239A4F78224A91B4E37 /* ImageDitheringSettingsPanel.swift */; };
+		0B8D942677CD283CBC39CFA2 /* PinterestMediaExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73105B634F64F467342E8C10 /* PinterestMediaExtractor.swift */; };
+		0CA30EB3F8E401E0EF03BA7D /* SocialHTTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BD90138CEAD2564F7767CF2 /* SocialHTTP.swift */; };
+		12323CA80E747EE7231FF57C /* ThreadsMediaExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 172575E3B9BE8C200A34C6D7 /* ThreadsMediaExtractor.swift */; };
+		1304FDF97C16D0802577D38A /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783F8C598C7126125D936F97 /* GalleryView.swift */; };
+		160FACBB1F3EA436A7E0CA9F /* FullSizeContentWindowConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6D0BC849744D9D9B5B68A72 /* FullSizeContentWindowConfigurator.swift */; };
+		17F63B2AE8722DEB23B25F25 /* VideoViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05F49CE4779C842D190F172 /* VideoViews.swift */; };
+		1E61DBAAF9F72420EA9D84CA /* GoogleImageSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DB3682C62F12A791422182 /* GoogleImageSearch.swift */; };
+		21C1427B5710F386A0E01C27 /* AnimatedGIFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 711A2B618A8346DE209B3151 /* AnimatedGIFView.swift */; };
+		271BA06A34EF6BF6C453617A /* SecondaryClickReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BD7D08FDED70E401F4264D3 /* SecondaryClickReader.swift */; };
+		2CB0C5D3C3F1D49CB8CA65DF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DC6D8EE4D26CAF3F1099BC0 /* ContentView.swift */; };
+		3115FCDE4AB360DA779B1261 /* chrome-press.wav in Resources */ = {isa = PBXBuildFile; fileRef = D59F39741895DFF153BE6630 /* chrome-press.wav */; };
+		32FF01886B5BC5A34CE2C8DD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8A9B6F92A8C976CB73063A1D /* Assets.xcassets */; };
+		33692FBB6FEB8459C813001D /* chrome-hover.wav in Resources */ = {isa = PBXBuildFile; fileRef = 36FE8048464F050DB50B737C /* chrome-hover.wav */; };
+		3539C78203094E613FAB2729 /* RemoteRefererImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF621F942CE7B62AB20E776D /* RemoteRefererImage.swift */; };
+		38D72C0807DEE338BE6542A0 /* ViewerOptionsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91920766A9105C14EBABB780 /* ViewerOptionsPanel.swift */; };
+		392BDC7415F90054116ED5EB /* InstagramMediaExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CF7D0E19295F5F0DD65133D /* InstagramMediaExtractor.swift */; };
+		3950AC99E08F33C8D69A6209 /* InterfoldApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F81385D1121071C09C10B /* InterfoldApp.swift */; };
+		3A53757D8893E7D0EEF0818D /* OverlayBackdropScrim.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED165629E1F5A3A90B42131E /* OverlayBackdropScrim.swift */; };
+		3EFA88CAE4CEC88B8A58DE72 /* GalleryLayoutSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD9A6D40FC18F8C846177A8 /* GalleryLayoutSettings.swift */; };
+		3F3A897342E175F95F8E13C9 /* GeistMono-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 5CD091F4FCDC4191A3A01096 /* GeistMono-Regular.otf */; };
+		D4E5F60718293A4B5C6D7E8F /* GeistMono-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = C3D4E5F60718293A4B5C6D7E /* GeistMono-OFL.txt */; };
+		41404B45A664AF75001C700B /* KeyBeepGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57FB1EE25E25E2A902A6768F /* KeyBeepGuard.swift */; };
+		488BF6DD99ED6A4733BDF346 /* TelegramMediaExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCB875979F356EB945981B94 /* TelegramMediaExtractor.swift */; };
+		4D72F460CF55F19BB31FDE63 /* FirstOpenOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CDE9D935B866A0D90EFEA9 /* FirstOpenOverlay.swift */; };
+		4F6DF129EB421552880275FA /* ImageDitheringMetalSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 516530ECD29A5F8A211D60E5 /* ImageDitheringMetalSource.swift */; };
+		525D0E1DCCA981EFE64FC854 /* MediaActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5816BF2AC8A43FFCA361E1B9 /* MediaActions.swift */; };
+		52C1A7BCA9F0C9B46F56A772 /* EffectsListPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31F6EAB1FD40884D3C6D4899 /* EffectsListPanel.swift */; };
+		57E51FBF8C60C6EA397670FE /* GridSizeSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6F0C7B82DE507E251CDCECD /* GridSizeSlider.swift */; };
+		57E8267073224AA12EFB10CF /* AppSettingsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EB06424E4D5567F40F166D8 /* AppSettingsPanel.swift */; };
+		5AC39E66677567DFB975E9AD /* AppSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E31D43A43D4103AFF8DE5C /* AppSession.swift */; };
+		605F6C7E1370844297A7801F /* GalleryPlaybackCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61ED60E4E989FD0514AF3750 /* GalleryPlaybackCoordinator.swift */; };
+		64E13CC7B3198A4E799AD773 /* SocialPostParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66F36BC7DEA64FA6F330E26E /* SocialPostParser.swift */; };
+		73364E085E65FF5E46E7102C /* SocialMediaExtracting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36FED4831C2FC2B177935875 /* SocialMediaExtracting.swift */; };
+		7A4E815A031ED7C836B0E129 /* EffectOptionSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7150C3CAC2E8393BD90DD6 /* EffectOptionSlider.swift */; };
+		811272B93381C4FBEA6B52E3 /* ImportSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5605E3145195C235362A272D /* ImportSession.swift */; };
+		82DDEE9B2F1D92F9E4301FD3 /* UISoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E75A07C2B0F83BDF862826FB /* UISoundPlayer.swift */; };
+		839F29F30BAB7325E862F02A /* ImageDitheringSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 949D2C5741F400BFCDDF98D8 /* ImageDitheringSettings.swift */; };
+		8490CF0F839E7445F738D682 /* MediaIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FEA1EF7E865F6C67AF671D /* MediaIndex.swift */; };
+		8729C8F5A220BE43431B2385 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90FB851089B263002F4E70A4 /* DesignTokens.swift */; };
+		87799146C597D190D6FAC805 /* MediaIndexStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567E55EA3FBF3F63C756C6C1 /* MediaIndexStore.swift */; };
+		8825D193D589BFF4D5BBEC1F /* TumblrMediaExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 606A78BAC89B0747CACA858F /* TumblrMediaExtractor.swift */; };
+		8ACDC4A7983A472EE079564A /* ChromePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D652DF0787E762E0BBA908F6 /* ChromePanel.swift */; };
+		8D95AF4A3ADB1E8CF1A5F54A /* BookmarkStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D0ABF3362EC783F6FDA233 /* BookmarkStore.swift */; };
+		90AF7202675A60795CAB5685 /* HoverTrackingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 990776FC06D7D50F9916D201 /* HoverTrackingView.swift */; };
+		91D8D64524B2D5118BF8ADA8 /* RemoteMediaAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B688F38A3254C4757E858CC /* RemoteMediaAsset.swift */; };
+		929FB461DC6AD9E9B934548D /* FontRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B760D1858CCB5C7BC08561DC /* FontRegistration.swift */; };
+		93104E857F210CB57E5C3FDD /* UserPreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB99110F994E197ADE4F099 /* UserPreferencesStore.swift */; };
+		9895337D3D8D8AC5C56BF13F /* PathFoldersPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCB2F5531621021B55407F83 /* PathFoldersPanel.swift */; };
+		98C829AC22818124F951989A /* ClipboardMediaReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 596AC3E0DC049655176C62BB /* ClipboardMediaReader.swift */; };
+		A27456C893070EB77AAE212A /* GalleryImportPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 597195583DFF0914CE64D790 /* GalleryImportPanel.swift */; };
+		A7DD3D9386BB76D787BEB121 /* FolderScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50D5E40671242A3CCD8FEAD /* FolderScanner.swift */; };
+		AF5FD910647DD08CAE719DC2 /* ThumbnailImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C2E1716E9CB8F2F032D498 /* ThumbnailImageView.swift */; };
+		B14599EE240A668EB1A943B6 /* GalleryChromeLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C947AB956F28F514F4744579 /* GalleryChromeLayer.swift */; };
+		B6AA983DDA59AF48854A155E /* AppFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9846E85B6F0B624517051F19 /* AppFont.swift */; };
+		BA53648156F6C6FE5D7D88EC /* AppUpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B01B9C8EE98BE919626B11 /* AppUpdateChecker.swift */; };
+		BB02DA80A02AF163DFD30B1C /* MediaItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC9954459DF6364B3E5269E /* MediaItem.swift */; };
+		BE78CA46C5B78C6403A81A98 /* InstagramProductJSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD3C42AEC470AFD36DA9535 /* InstagramProductJSON.swift */; };
+		C0BE6E5A200C250D7B14FA3F /* ImageDitheringRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BF3A350894374E6835EA89B /* ImageDitheringRenderer.swift */; };
+		C20634E05A0E3EBDBBABF235 /* SocialHTML.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45A697D059929E848E7113E1 /* SocialHTML.swift */; };
+		C26E64690438D939B03776FF /* DesignTransitions.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB1073226282403C59BDE21B /* DesignTransitions.swift */; };
+		CB8668F39926690CF57A4EE6 /* AppKeyboardRouting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 615DA872AEB0040CB9537CBE /* AppKeyboardRouting.swift */; };
+		DBFDCF6854ECB0BF6BF18FE0 /* GallerySortMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DDDCB7C1078C0D011A264DA /* GallerySortMode.swift */; };
+		E0A5DD628F9845993EB3B5E0 /* GallerySettingsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D918FF921E1944675AA9C008 /* GallerySettingsPanel.swift */; };
+		E0B89009C5F780C22EDAAAF1 /* XMediaExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A581A8AAB6F12A76A2CB3B77 /* XMediaExtractor.swift */; };
+		E18FB2A0353BF6F1584806E9 /* EffectProcessedMediaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 534F259A53A6DC4761D59C3D /* EffectProcessedMediaView.swift */; };
+		E9ED549FC505AB0A33B24611 /* ViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63BB560F9682F901AA63950B /* ViewerView.swift */; };
+		EED7953811854A7D88B8BA9A /* EffectMediaExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCE769409E341231D7E39A1C /* EffectMediaExporter.swift */; };
+		F1788E8AE19CC7402C46FC63 /* GallerySearchField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B49A4668E97F8D5AAA72671 /* GallerySearchField.swift */; };
+		F18139038AFFF3EEB2D9B27D /* InstagramCDNScraper.swift in Sources */ = {isa = PBXBuildFile; fileRef = C034C36EBD7A61CBBE316968 /* InstagramCDNScraper.swift */; };
+		F42270966BA96FA29F243460 /* RemoteMediaDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFF3919AB952E7E0762851C5 /* RemoteMediaDownloader.swift */; };
+		F5C505B429CB67B4C56111F4 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10532CD5E24932C245F3D4C /* AppTheme.swift */; };
+		F69D34E4D8393F5D500D0AE7 /* ThumbnailCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72890C26270D03916C3D5DBC /* ThumbnailCache.swift */; };
+		FE23923437A621E34C8E397A /* GalleryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 213CF26924CB5BC31084BFA9 /* GalleryCell.swift */; };
+		FE44F49E32FA70E3FCBCB251 /* FolderChangeWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7D1239A562CD1875E75FE3 /* FolderChangeWatcher.swift */; };
+		FF6A46FE5C2DCAF799DD20BC /* ChromeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE0EA15162935EC7EF41C55 /* ChromeControls.swift */; };
+		B4D5E6F718293A4B5C6D7E8F /* ChromeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C4E5F60718293A4B5C6D7E /* ChromeTextField.swift */; };
+		C6D7E8F91A4B5C6D7E8F9012 /* EffectColorPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C6D7E8193A4B5C6D7E8F90 /* EffectColorPicker.swift */; };
+		D7E8F90A2B5C6D7E8F901234 /* EffectsWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8D9E0F1A2B3C4D5E6F70819 /* EffectsWorkspace.swift */; };
+		F0A1B2C3D4E5F60718293041 /* GalleryIndexController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F0A1B2C3D4E5F607182930 /* GalleryIndexController.swift */; };
+		B1C2D3E4F5061728394A5B6C /* EffectColorCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5C /* EffectColorCodec.swift */; };
+		D3E4F5061728394A5B6C7D8E /* EffectMenuOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D3E4F5061728394A5B6C7D /* EffectMenuOption.swift */; };
+		239B77CFFE904326B2F7C0BA /* HalftoneDotsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 819B45D878244EE89F09F5C0 /* HalftoneDotsSettings.swift */; };
+		D3FCF900A5D84946BE084EB0 /* EffectSettingsControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 679D9D4E9DCE4D6AB548CFDD /* EffectSettingsControls.swift */; };
+		36BD373719594FBC84B0AA4D /* HalftoneDotsSettingsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C895704274FE43AFB706F54F /* HalftoneDotsSettingsPanel.swift */; };
+		B22C33D44E55F66778899AA0 /* HalftoneDotsMetalSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11B22C33D44E55F66778899 /* HalftoneDotsMetalSource.swift */; };
+		D44E55F66778899AABB01122 /* HalftoneDotsRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C33D44E55F66778899AABB01 /* HalftoneDotsRenderer.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0B688F38A3254C4757E858CC /* RemoteMediaAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteMediaAsset.swift; sourceTree = "<group>"; };
+		0BD90138CEAD2564F7767CF2 /* SocialHTTP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialHTTP.swift; sourceTree = "<group>"; };
+		172575E3B9BE8C200A34C6D7 /* ThreadsMediaExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadsMediaExtractor.swift; sourceTree = "<group>"; };
+		213CF26924CB5BC31084BFA9 /* GalleryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryCell.swift; sourceTree = "<group>"; };
+		27B01B9C8EE98BE919626B11 /* AppUpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateChecker.swift; sourceTree = "<group>"; };
+		2BB99110F994E197ADE4F099 /* UserPreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferencesStore.swift; sourceTree = "<group>"; };
+		2BD7D08FDED70E401F4264D3 /* SecondaryClickReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryClickReader.swift; sourceTree = "<group>"; };
+		31F6EAB1FD40884D3C6D4899 /* EffectsListPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectsListPanel.swift; sourceTree = "<group>"; };
+		36FE8048464F050DB50B737C /* chrome-hover.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "chrome-hover.wav"; sourceTree = "<group>"; };
+		36FED4831C2FC2B177935875 /* SocialMediaExtracting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialMediaExtracting.swift; sourceTree = "<group>"; };
+		3BF3A350894374E6835EA89B /* ImageDitheringRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageDitheringRenderer.swift; sourceTree = "<group>"; };
+		44C2E1716E9CB8F2F032D498 /* ThumbnailImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailImageView.swift; sourceTree = "<group>"; };
+		44CDE9D935B866A0D90EFEA9 /* FirstOpenOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstOpenOverlay.swift; sourceTree = "<group>"; };
+		45A697D059929E848E7113E1 /* SocialHTML.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialHTML.swift; sourceTree = "<group>"; };
+		4C3F3239A4F78224A91B4E37 /* ImageDitheringSettingsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageDitheringSettingsPanel.swift; sourceTree = "<group>"; };
+		516530ECD29A5F8A211D60E5 /* ImageDitheringMetalSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageDitheringMetalSource.swift; sourceTree = "<group>"; };
+		534F259A53A6DC4761D59C3D /* EffectProcessedMediaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectProcessedMediaView.swift; sourceTree = "<group>"; };
+		53850DB8DCFA6F5E3176DEE5 /* DropFolderOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropFolderOverlay.swift; sourceTree = "<group>"; };
+		5605E3145195C235362A272D /* ImportSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportSession.swift; sourceTree = "<group>"; };
+		567E55EA3FBF3F63C756C6C1 /* MediaIndexStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaIndexStore.swift; sourceTree = "<group>"; };
+		57FB1EE25E25E2A902A6768F /* KeyBeepGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyBeepGuard.swift; sourceTree = "<group>"; };
+		5816BF2AC8A43FFCA361E1B9 /* MediaActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaActions.swift; sourceTree = "<group>"; };
+		596AC3E0DC049655176C62BB /* ClipboardMediaReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardMediaReader.swift; sourceTree = "<group>"; };
+		597195583DFF0914CE64D790 /* GalleryImportPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryImportPanel.swift; sourceTree = "<group>"; };
+		5CD091F4FCDC4191A3A01096 /* GeistMono-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistMono-Regular.otf"; sourceTree = "<group>"; };
+		C3D4E5F60718293A4B5C6D7E /* GeistMono-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "GeistMono-OFL.txt"; sourceTree = "<group>"; };
+		5DC6D8EE4D26CAF3F1099BC0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		606A78BAC89B0747CACA858F /* TumblrMediaExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TumblrMediaExtractor.swift; sourceTree = "<group>"; };
+		615DA872AEB0040CB9537CBE /* AppKeyboardRouting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppKeyboardRouting.swift; sourceTree = "<group>"; };
+		61ED60E4E989FD0514AF3750 /* GalleryPlaybackCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryPlaybackCoordinator.swift; sourceTree = "<group>"; };
+		63BB560F9682F901AA63950B /* ViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerView.swift; sourceTree = "<group>"; };
+		66F36BC7DEA64FA6F330E26E /* SocialPostParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialPostParser.swift; sourceTree = "<group>"; };
+		6B7150C3CAC2E8393BD90DD6 /* EffectOptionSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectOptionSlider.swift; sourceTree = "<group>"; };
+		711A2B618A8346DE209B3151 /* AnimatedGIFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedGIFView.swift; sourceTree = "<group>"; };
+		72890C26270D03916C3D5DBC /* ThumbnailCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailCache.swift; sourceTree = "<group>"; };
+		73105B634F64F467342E8C10 /* PinterestMediaExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinterestMediaExtractor.swift; sourceTree = "<group>"; };
+		783F8C598C7126125D936F97 /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
+		82FEA1EF7E865F6C67AF671D /* MediaIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaIndex.swift; sourceTree = "<group>"; };
+		8A9B6F92A8C976CB73063A1D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8DDDCB7C1078C0D011A264DA /* GallerySortMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GallerySortMode.swift; sourceTree = "<group>"; };
+		90FB851089B263002F4E70A4 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
+		91920766A9105C14EBABB780 /* ViewerOptionsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerOptionsPanel.swift; sourceTree = "<group>"; };
+		949D2C5741F400BFCDDF98D8 /* ImageDitheringSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageDitheringSettings.swift; sourceTree = "<group>"; };
+		9846E85B6F0B624517051F19 /* AppFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFont.swift; sourceTree = "<group>"; };
+		990776FC06D7D50F9916D201 /* HoverTrackingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverTrackingView.swift; sourceTree = "<group>"; };
+		9B49A4668E97F8D5AAA72671 /* GallerySearchField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GallerySearchField.swift; sourceTree = "<group>"; };
+		9CF7D0E19295F5F0DD65133D /* InstagramMediaExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramMediaExtractor.swift; sourceTree = "<group>"; };
+		9EB06424E4D5567F40F166D8 /* AppSettingsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsPanel.swift; sourceTree = "<group>"; };
+		9FD9A6D40FC18F8C846177A8 /* GalleryLayoutSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryLayoutSettings.swift; sourceTree = "<group>"; };
+		A01F81385D1121071C09C10B /* InterfoldApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterfoldApp.swift; sourceTree = "<group>"; };
+		A10532CD5E24932C245F3D4C /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		A581A8AAB6F12A76A2CB3B77 /* XMediaExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XMediaExtractor.swift; sourceTree = "<group>"; };
+		A92BC048F202B4E1FFFC1E85 /* Interfold.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Interfold.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB7D1239A562CD1875E75FE3 /* FolderChangeWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderChangeWatcher.swift; sourceTree = "<group>"; };
+		AF621F942CE7B62AB20E776D /* RemoteRefererImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteRefererImage.swift; sourceTree = "<group>"; };
+		B760D1858CCB5C7BC08561DC /* FontRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontRegistration.swift; sourceTree = "<group>"; };
+		C034C36EBD7A61CBBE316968 /* InstagramCDNScraper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramCDNScraper.swift; sourceTree = "<group>"; };
+		C05F49CE4779C842D190F172 /* VideoViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoViews.swift; sourceTree = "<group>"; };
+		C50D5E40671242A3CCD8FEAD /* FolderScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderScanner.swift; sourceTree = "<group>"; };
+		C947AB956F28F514F4744579 /* GalleryChromeLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryChromeLayer.swift; sourceTree = "<group>"; };
+		CCB2F5531621021B55407F83 /* PathFoldersPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathFoldersPanel.swift; sourceTree = "<group>"; };
+		CFF3919AB952E7E0762851C5 /* RemoteMediaDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteMediaDownloader.swift; sourceTree = "<group>"; };
+		D1DB3682C62F12A791422182 /* GoogleImageSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleImageSearch.swift; sourceTree = "<group>"; };
+		D59F39741895DFF153BE6630 /* chrome-press.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "chrome-press.wav"; sourceTree = "<group>"; };
+		D652DF0787E762E0BBA908F6 /* ChromePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromePanel.swift; sourceTree = "<group>"; };
+		D6E31D43A43D4103AFF8DE5C /* AppSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSession.swift; sourceTree = "<group>"; };
+		D6F0C7B82DE507E251CDCECD /* GridSizeSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GridSizeSlider.swift; sourceTree = "<group>"; };
+		D918FF921E1944675AA9C008 /* GallerySettingsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GallerySettingsPanel.swift; sourceTree = "<group>"; };
+		DAD3C42AEC470AFD36DA9535 /* InstagramProductJSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramProductJSON.swift; sourceTree = "<group>"; };
+		DB1073226282403C59BDE21B /* DesignTransitions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTransitions.swift; sourceTree = "<group>"; };
+		DCB875979F356EB945981B94 /* TelegramMediaExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelegramMediaExtractor.swift; sourceTree = "<group>"; };
+		DCE769409E341231D7E39A1C /* EffectMediaExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectMediaExporter.swift; sourceTree = "<group>"; };
+		DEC9954459DF6364B3E5269E /* MediaItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaItem.swift; sourceTree = "<group>"; };
+		E2D0ABF3362EC783F6FDA233 /* BookmarkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarkStore.swift; sourceTree = "<group>"; };
+		E6D0BC849744D9D9B5B68A72 /* FullSizeContentWindowConfigurator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullSizeContentWindowConfigurator.swift; sourceTree = "<group>"; };
+		E75A07C2B0F83BDF862826FB /* UISoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UISoundPlayer.swift; sourceTree = "<group>"; };
+		EBE0EA15162935EC7EF41C55 /* ChromeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromeControls.swift; sourceTree = "<group>"; };
+		A3C4E5F60718293A4B5C6D7E /* ChromeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromeTextField.swift; sourceTree = "<group>"; };
+		B5C6D7E8193A4B5C6D7E8F90 /* EffectColorPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectColorPicker.swift; sourceTree = "<group>"; };
+		C8D9E0F1A2B3C4D5E6F70819 /* EffectsWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectsWorkspace.swift; sourceTree = "<group>"; };
+		E9F0A1B2C3D4E5F607182930 /* GalleryIndexController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryIndexController.swift; sourceTree = "<group>"; };
+		ED165629E1F5A3A90B42131E /* OverlayBackdropScrim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayBackdropScrim.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5C /* EffectColorCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectColorCodec.swift; sourceTree = "<group>"; };
+		C2D3E4F5061728394A5B6C7D /* EffectMenuOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectMenuOption.swift; sourceTree = "<group>"; };
+		819B45D878244EE89F09F5C0 /* HalftoneDotsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HalftoneDotsSettings.swift; sourceTree = "<group>"; };
+		679D9D4E9DCE4D6AB548CFDD /* EffectSettingsControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectSettingsControls.swift; sourceTree = "<group>"; };
+		C895704274FE43AFB706F54F /* HalftoneDotsSettingsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HalftoneDotsSettingsPanel.swift; sourceTree = "<group>"; };
+		A11B22C33D44E55F66778899 /* HalftoneDotsMetalSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HalftoneDotsMetalSource.swift; sourceTree = "<group>"; };
+		C33D44E55F66778899AABB01 /* HalftoneDotsRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HalftoneDotsRenderer.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		03545B49A938ED14E8BE5231 /* Interfold */ = {
+			isa = PBXGroup;
+			children = (
+				B5C1C558DB16D90C6A07F25F /* App */,
+				9FAD47C733F82BDDF6CC128F /* Models */,
+				0DF5FB4EC5BB8F2E5D907902 /* Resources */,
+				71F53BDDC1ECFC3F0B9AD965 /* Services */,
+				561B11DD47574716A741C417 /* Shaders */,
+				B4140BD26A09EEC97EFD591C /* ViewModels */,
+				EB7CFFFEE07D80C2DEB3CA61 /* Views */,
+			);
+			path = Interfold;
+			sourceTree = "<group>";
+		};
+		0DF5FB4EC5BB8F2E5D907902 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8A9B6F92A8C976CB73063A1D /* Assets.xcassets */,
+				D19729B93C0CAA6CAF10452E /* Fonts */,
+				FF369CF475D29E357CEC44E1 /* Sounds */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		561B11DD47574716A741C417 /* Shaders */ = {
+			isa = PBXGroup;
+			children = (
+				516530ECD29A5F8A211D60E5 /* ImageDitheringMetalSource.swift */,
+				A11B22C33D44E55F66778899 /* HalftoneDotsMetalSource.swift */,
+			);
+			path = Shaders;
+			sourceTree = "<group>";
+		};
+		5E9BA6E2D8700354D78FE34C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A92BC048F202B4E1FFFC1E85 /* Interfold.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6CED9719EF75EFD9AFE91F43 = {
+			isa = PBXGroup;
+			children = (
+				03545B49A938ED14E8BE5231 /* Interfold */,
+				5E9BA6E2D8700354D78FE34C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		71F53BDDC1ECFC3F0B9AD965 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				27B01B9C8EE98BE919626B11 /* AppUpdateChecker.swift */,
+				E2D0ABF3362EC783F6FDA233 /* BookmarkStore.swift */,
+				596AC3E0DC049655176C62BB /* ClipboardMediaReader.swift */,
+				DCE769409E341231D7E39A1C /* EffectMediaExporter.swift */,
+				AB7D1239A562CD1875E75FE3 /* FolderChangeWatcher.swift */,
+				C50D5E40671242A3CCD8FEAD /* FolderScanner.swift */,
+				61ED60E4E989FD0514AF3750 /* GalleryPlaybackCoordinator.swift */,
+				D1DB3682C62F12A791422182 /* GoogleImageSearch.swift */,
+				3BF3A350894374E6835EA89B /* ImageDitheringRenderer.swift */,
+				C33D44E55F66778899AABB01 /* HalftoneDotsRenderer.swift */,
+				C034C36EBD7A61CBBE316968 /* InstagramCDNScraper.swift */,
+				9CF7D0E19295F5F0DD65133D /* InstagramMediaExtractor.swift */,
+				DAD3C42AEC470AFD36DA9535 /* InstagramProductJSON.swift */,
+				5816BF2AC8A43FFCA361E1B9 /* MediaActions.swift */,
+				567E55EA3FBF3F63C756C6C1 /* MediaIndexStore.swift */,
+				73105B634F64F467342E8C10 /* PinterestMediaExtractor.swift */,
+				CFF3919AB952E7E0762851C5 /* RemoteMediaDownloader.swift */,
+				45A697D059929E848E7113E1 /* SocialHTML.swift */,
+				0BD90138CEAD2564F7767CF2 /* SocialHTTP.swift */,
+				36FED4831C2FC2B177935875 /* SocialMediaExtracting.swift */,
+				66F36BC7DEA64FA6F330E26E /* SocialPostParser.swift */,
+				DCB875979F356EB945981B94 /* TelegramMediaExtractor.swift */,
+				172575E3B9BE8C200A34C6D7 /* ThreadsMediaExtractor.swift */,
+				72890C26270D03916C3D5DBC /* ThumbnailCache.swift */,
+				606A78BAC89B0747CACA858F /* TumblrMediaExtractor.swift */,
+				E75A07C2B0F83BDF862826FB /* UISoundPlayer.swift */,
+				2BB99110F994E197ADE4F099 /* UserPreferencesStore.swift */,
+				A581A8AAB6F12A76A2CB3B77 /* XMediaExtractor.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		9EBDB59613549CC1DE15A810 /* Gallery */ = {
+			isa = PBXGroup;
+			children = (
+				9EB06424E4D5567F40F166D8 /* AppSettingsPanel.swift */,
+				53850DB8DCFA6F5E3176DEE5 /* DropFolderOverlay.swift */,
+				44CDE9D935B866A0D90EFEA9 /* FirstOpenOverlay.swift */,
+				213CF26924CB5BC31084BFA9 /* GalleryCell.swift */,
+				C947AB956F28F514F4744579 /* GalleryChromeLayer.swift */,
+				597195583DFF0914CE64D790 /* GalleryImportPanel.swift */,
+				9B49A4668E97F8D5AAA72671 /* GallerySearchField.swift */,
+				D918FF921E1944675AA9C008 /* GallerySettingsPanel.swift */,
+				783F8C598C7126125D936F97 /* GalleryView.swift */,
+				CCB2F5531621021B55407F83 /* PathFoldersPanel.swift */,
+				AF621F942CE7B62AB20E776D /* RemoteRefererImage.swift */,
+			);
+			path = Gallery;
+			sourceTree = "<group>";
+		};
+		9FAD47C733F82BDDF6CC128F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A10532CD5E24932C245F3D4C /* AppTheme.swift */,
+				D652DF0787E762E0BBA908F6 /* ChromePanel.swift */,
+				90FB851089B263002F4E70A4 /* DesignTokens.swift */,
+				DB1073226282403C59BDE21B /* DesignTransitions.swift */,
+				9FD9A6D40FC18F8C846177A8 /* GalleryLayoutSettings.swift */,
+				8DDDCB7C1078C0D011A264DA /* GallerySortMode.swift */,
+				949D2C5741F400BFCDDF98D8 /* ImageDitheringSettings.swift */,
+				819B45D878244EE89F09F5C0 /* HalftoneDotsSettings.swift */,
+				C2D3E4F5061728394A5B6C7D /* EffectMenuOption.swift */,
+				A1B2C3D4E5F60718293A4B5C /* EffectColorCodec.swift */,
+				82FEA1EF7E865F6C67AF671D /* MediaIndex.swift */,
+				DEC9954459DF6364B3E5269E /* MediaItem.swift */,
+				0B688F38A3254C4757E858CC /* RemoteMediaAsset.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B4140BD26A09EEC97EFD591C /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				D6E31D43A43D4103AFF8DE5C /* AppSession.swift */,
+				C8D9E0F1A2B3C4D5E6F70819 /* EffectsWorkspace.swift */,
+				E9F0A1B2C3D4E5F607182930 /* GalleryIndexController.swift */,
+				5605E3145195C235362A272D /* ImportSession.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		B5C1C558DB16D90C6A07F25F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				615DA872AEB0040CB9537CBE /* AppKeyboardRouting.swift */,
+				5DC6D8EE4D26CAF3F1099BC0 /* ContentView.swift */,
+				B760D1858CCB5C7BC08561DC /* FontRegistration.swift */,
+				E6D0BC849744D9D9B5B68A72 /* FullSizeContentWindowConfigurator.swift */,
+				A01F81385D1121071C09C10B /* InterfoldApp.swift */,
+				57FB1EE25E25E2A902A6768F /* KeyBeepGuard.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B6CFBE640B741B01528BD496 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				711A2B618A8346DE209B3151 /* AnimatedGIFView.swift */,
+				9846E85B6F0B624517051F19 /* AppFont.swift */,
+				EBE0EA15162935EC7EF41C55 /* ChromeControls.swift */,
+				A3C4E5F60718293A4B5C6D7E /* ChromeTextField.swift */,
+				B5C6D7E8193A4B5C6D7E8F90 /* EffectColorPicker.swift */,
+				6B7150C3CAC2E8393BD90DD6 /* EffectOptionSlider.swift */,
+				679D9D4E9DCE4D6AB548CFDD /* EffectSettingsControls.swift */,
+				D6F0C7B82DE507E251CDCECD /* GridSizeSlider.swift */,
+				990776FC06D7D50F9916D201 /* HoverTrackingView.swift */,
+				ED165629E1F5A3A90B42131E /* OverlayBackdropScrim.swift */,
+				2BD7D08FDED70E401F4264D3 /* SecondaryClickReader.swift */,
+				44C2E1716E9CB8F2F032D498 /* ThumbnailImageView.swift */,
+				C05F49CE4779C842D190F172 /* VideoViews.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C07E549BC00F19903F9B975E /* Viewer */ = {
+			isa = PBXGroup;
+			children = (
+				534F259A53A6DC4761D59C3D /* EffectProcessedMediaView.swift */,
+				31F6EAB1FD40884D3C6D4899 /* EffectsListPanel.swift */,
+				4C3F3239A4F78224A91B4E37 /* ImageDitheringSettingsPanel.swift */,
+				C895704274FE43AFB706F54F /* HalftoneDotsSettingsPanel.swift */,
+				91920766A9105C14EBABB780 /* ViewerOptionsPanel.swift */,
+				63BB560F9682F901AA63950B /* ViewerView.swift */,
+			);
+			path = Viewer;
+			sourceTree = "<group>";
+		};
+		D19729B93C0CAA6CAF10452E /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				5CD091F4FCDC4191A3A01096 /* GeistMono-Regular.otf */,
+				C3D4E5F60718293A4B5C6D7E /* GeistMono-OFL.txt */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		EB7CFFFEE07D80C2DEB3CA61 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				9EBDB59613549CC1DE15A810 /* Gallery */,
+				B6CFBE640B741B01528BD496 /* Shared */,
+				C07E549BC00F19903F9B975E /* Viewer */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		FF369CF475D29E357CEC44E1 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				36FE8048464F050DB50B737C /* chrome-hover.wav */,
+				D59F39741895DFF153BE6630 /* chrome-press.wav */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BD65A4C4F8545BE3BFDC078E /* Interfold */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1F0A132F3337601B9956DF1E /* Build configuration list for PBXNativeTarget "Interfold" */;
+			buildPhases = (
+				0ACDC248217A3767CA99DEBC /* Sources */,
+				A96E522A1F206BDB4E1FF9CB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Interfold;
+			packageProductDependencies = (
+			);
+			productName = Interfold;
+			productReference = A92BC048F202B4E1FFFC1E85 /* Interfold.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D97E339FB012F2300D262579 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = A6C6FCF44E580DB66FB93115 /* Build configuration list for PBXProject "Interfold" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6CED9719EF75EFD9AFE91F43;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5E9BA6E2D8700354D78FE34C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BD65A4C4F8545BE3BFDC078E /* Interfold */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A96E522A1F206BDB4E1FF9CB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F3A897342E175F95F8E13C9 /* GeistMono-Regular.otf in Resources */,
+				D4E5F60718293A4B5C6D7E8F /* GeistMono-OFL.txt in Resources */,
+				32FF01886B5BC5A34CE2C8DD /* Assets.xcassets in Resources */,
+				33692FBB6FEB8459C813001D /* chrome-hover.wav in Resources */,
+				3115FCDE4AB360DA779B1261 /* chrome-press.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0ACDC248217A3767CA99DEBC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21C1427B5710F386A0E01C27 /* AnimatedGIFView.swift in Sources */,
+				B6AA983DDA59AF48854A155E /* AppFont.swift in Sources */,
+				CB8668F39926690CF57A4EE6 /* AppKeyboardRouting.swift in Sources */,
+				5AC39E66677567DFB975E9AD /* AppSession.swift in Sources */,
+				D7E8F90A2B5C6D7E8F901234 /* EffectsWorkspace.swift in Sources */,
+				F0A1B2C3D4E5F60718293041 /* GalleryIndexController.swift in Sources */,
+				57E8267073224AA12EFB10CF /* AppSettingsPanel.swift in Sources */,
+				F5C505B429CB67B4C56111F4 /* AppTheme.swift in Sources */,
+				BA53648156F6C6FE5D7D88EC /* AppUpdateChecker.swift in Sources */,
+				8D95AF4A3ADB1E8CF1A5F54A /* BookmarkStore.swift in Sources */,
+				FF6A46FE5C2DCAF799DD20BC /* ChromeControls.swift in Sources */,
+				B4D5E6F718293A4B5C6D7E8F /* ChromeTextField.swift in Sources */,
+				C6D7E8F91A4B5C6D7E8F9012 /* EffectColorPicker.swift in Sources */,
+				8ACDC4A7983A472EE079564A /* ChromePanel.swift in Sources */,
+				98C829AC22818124F951989A /* ClipboardMediaReader.swift in Sources */,
+				2CB0C5D3C3F1D49CB8CA65DF /* ContentView.swift in Sources */,
+				8729C8F5A220BE43431B2385 /* DesignTokens.swift in Sources */,
+				C26E64690438D939B03776FF /* DesignTransitions.swift in Sources */,
+				E18FB2A0353BF6F1584806E9 /* EffectProcessedMediaView.swift in Sources */,
+				05D3BB5A0639179DF2EAF42E /* DropFolderOverlay.swift in Sources */,
+				EED7953811854A7D88B8BA9A /* EffectMediaExporter.swift in Sources */,
+				7A4E815A031ED7C836B0E129 /* EffectOptionSlider.swift in Sources */,
+				D3FCF900A5D84946BE084EB0 /* EffectSettingsControls.swift in Sources */,
+				D3E4F5061728394A5B6C7D8E /* EffectMenuOption.swift in Sources */,
+				B1C2D3E4F5061728394A5B6C /* EffectColorCodec.swift in Sources */,
+				52C1A7BCA9F0C9B46F56A772 /* EffectsListPanel.swift in Sources */,
+				4D72F460CF55F19BB31FDE63 /* FirstOpenOverlay.swift in Sources */,
+				FE44F49E32FA70E3FCBCB251 /* FolderChangeWatcher.swift in Sources */,
+				A7DD3D9386BB76D787BEB121 /* FolderScanner.swift in Sources */,
+				929FB461DC6AD9E9B934548D /* FontRegistration.swift in Sources */,
+				160FACBB1F3EA436A7E0CA9F /* FullSizeContentWindowConfigurator.swift in Sources */,
+				FE23923437A621E34C8E397A /* GalleryCell.swift in Sources */,
+				B14599EE240A668EB1A943B6 /* GalleryChromeLayer.swift in Sources */,
+				A27456C893070EB77AAE212A /* GalleryImportPanel.swift in Sources */,
+				3EFA88CAE4CEC88B8A58DE72 /* GalleryLayoutSettings.swift in Sources */,
+				605F6C7E1370844297A7801F /* GalleryPlaybackCoordinator.swift in Sources */,
+				F1788E8AE19CC7402C46FC63 /* GallerySearchField.swift in Sources */,
+				E0A5DD628F9845993EB3B5E0 /* GallerySettingsPanel.swift in Sources */,
+				DBFDCF6854ECB0BF6BF18FE0 /* GallerySortMode.swift in Sources */,
+				1304FDF97C16D0802577D38A /* GalleryView.swift in Sources */,
+				1E61DBAAF9F72420EA9D84CA /* GoogleImageSearch.swift in Sources */,
+				57E51FBF8C60C6EA397670FE /* GridSizeSlider.swift in Sources */,
+				90AF7202675A60795CAB5685 /* HoverTrackingView.swift in Sources */,
+				4F6DF129EB421552880275FA /* ImageDitheringMetalSource.swift in Sources */,
+				B22C33D44E55F66778899AA0 /* HalftoneDotsMetalSource.swift in Sources */,
+				C0BE6E5A200C250D7B14FA3F /* ImageDitheringRenderer.swift in Sources */,
+				D44E55F66778899AABB01122 /* HalftoneDotsRenderer.swift in Sources */,
+				839F29F30BAB7325E862F02A /* ImageDitheringSettings.swift in Sources */,
+				07DBF40638C239DCD7BB48FD /* ImageDitheringSettingsPanel.swift in Sources */,
+				239B77CFFE904326B2F7C0BA /* HalftoneDotsSettings.swift in Sources */,
+				36BD373719594FBC84B0AA4D /* HalftoneDotsSettingsPanel.swift in Sources */,
+				811272B93381C4FBEA6B52E3 /* ImportSession.swift in Sources */,
+				F18139038AFFF3EEB2D9B27D /* InstagramCDNScraper.swift in Sources */,
+				392BDC7415F90054116ED5EB /* InstagramMediaExtractor.swift in Sources */,
+				BE78CA46C5B78C6403A81A98 /* InstagramProductJSON.swift in Sources */,
+				3950AC99E08F33C8D69A6209 /* InterfoldApp.swift in Sources */,
+				41404B45A664AF75001C700B /* KeyBeepGuard.swift in Sources */,
+				525D0E1DCCA981EFE64FC854 /* MediaActions.swift in Sources */,
+				8490CF0F839E7445F738D682 /* MediaIndex.swift in Sources */,
+				87799146C597D190D6FAC805 /* MediaIndexStore.swift in Sources */,
+				BB02DA80A02AF163DFD30B1C /* MediaItem.swift in Sources */,
+				3A53757D8893E7D0EEF0818D /* OverlayBackdropScrim.swift in Sources */,
+				9895337D3D8D8AC5C56BF13F /* PathFoldersPanel.swift in Sources */,
+				0B8D942677CD283CBC39CFA2 /* PinterestMediaExtractor.swift in Sources */,
+				91D8D64524B2D5118BF8ADA8 /* RemoteMediaAsset.swift in Sources */,
+				F42270966BA96FA29F243460 /* RemoteMediaDownloader.swift in Sources */,
+				3539C78203094E613FAB2729 /* RemoteRefererImage.swift in Sources */,
+				271BA06A34EF6BF6C453617A /* SecondaryClickReader.swift in Sources */,
+				C20634E05A0E3EBDBBABF235 /* SocialHTML.swift in Sources */,
+				0CA30EB3F8E401E0EF03BA7D /* SocialHTTP.swift in Sources */,
+				73364E085E65FF5E46E7102C /* SocialMediaExtracting.swift in Sources */,
+				64E13CC7B3198A4E799AD773 /* SocialPostParser.swift in Sources */,
+				488BF6DD99ED6A4733BDF346 /* TelegramMediaExtractor.swift in Sources */,
+				12323CA80E747EE7231FF57C /* ThreadsMediaExtractor.swift in Sources */,
+				F69D34E4D8393F5D500D0AE7 /* ThumbnailCache.swift in Sources */,
+				AF5FD910647DD08CAE719DC2 /* ThumbnailImageView.swift in Sources */,
+				8825D193D589BFF4D5BBEC1F /* TumblrMediaExtractor.swift in Sources */,
+				82DDEE9B2F1D92F9E4301FD3 /* UISoundPlayer.swift in Sources */,
+				93104E857F210CB57E5C3FDD /* UserPreferencesStore.swift in Sources */,
+				17F63B2AE8722DEB23B25F25 /* VideoViews.swift in Sources */,
+				38D72C0807DEE338BE6542A0 /* ViewerOptionsPanel.swift in Sources */,
+				E9ED549FC505AB0A33B24611 /* ViewerView.swift in Sources */,
+				E0B89009C5F780C22EDAAAF1 /* XMediaExtractor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		158770A48C8FEBE0BE14A878 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_ENTITLEMENTS = Interfold/Interfold.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Interfold/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.veevtamm.Interfold;
+				PRODUCT_NAME = Interfold;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		5C896EB17A7D087B100380AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C3262833A3E12CFAE8678AA3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E521A6880F0DD55CE76E37CF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_ENTITLEMENTS = Interfold/Interfold.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Interfold/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.veevtamm.Interfold;
+				PRODUCT_NAME = Interfold;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1F0A132F3337601B9956DF1E /* Build configuration list for PBXNativeTarget "Interfold" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				158770A48C8FEBE0BE14A878 /* Debug */,
+				E521A6880F0DD55CE76E37CF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A6C6FCF44E580DB66FB93115 /* Build configuration list for PBXProject "Interfold" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C896EB17A7D087B100380AE /* Debug */,
+				C3262833A3E12CFAE8678AA3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D97E339FB012F2300D262579 /* Project object */;
+}

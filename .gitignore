@@ -1,0 +1,15 @@
+.DS_Store
+DerivedData/
+.derivedData/
+build/
+dist/
+.cursor/
+.tmp-*.png
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+.swiftpm/

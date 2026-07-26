@@ -1,0 +1,46 @@
+name: Interfold
+options:
+  bundleIdPrefix: com.veevtamm
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  Interfold:
+    type: application
+    platform: macOS
+    sources:
+      - path: Interfold
+        excludes:
+          - "Resources/**"
+          - Info.plist
+          - Interfold.entitlements
+      - path: Interfold/Resources/Assets.xcassets
+        buildPhase: resources
+      - path: Interfold/Resources/Fonts
+        buildPhase: resources
+      - path: Interfold/Resources/Sounds
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.veevtamm.Interfold
+        PRODUCT_NAME: Interfold
+        INFOPLIST_FILE: Interfold/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+        ENABLE_HARDENED_RUNTIME: true
+        COMBINE_HIDPI_IMAGES: true
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Interfold/Interfold.entitlements
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_ALLOWED: true
+        CODE_SIGNING_REQUIRED: false
+    entitlements:
+      path: Interfold/Interfold.entitlements
+    scheme:
+      gatherCoverageData: false
