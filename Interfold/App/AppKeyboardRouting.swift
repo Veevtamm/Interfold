@@ -463,30 +463,75 @@ private struct ViewerInputLifecycle: ViewModifier {
     var onOriginalScrollZoom: (CGFloat) -> Bool
 
     func body(content: Content) -> some View {
-        // Refresh handler refs when epoch changes. `onAppear` alone would keep
-        // stale closures (e.g. `showsOriginalSize == false` after Z), so scroll
-        // kept navigating instead of zooming.
-        content
-            .onAppear(perform: activate)
-            .onChange(of: handlerEpoch) { _, _ in activate() }
-            .onDisappear {
-                ViewerInputBinding.deactivate()
-            }
+        content.background(
+            ViewerInputMonitorHost(
+                handlerEpoch: handlerEpoch,
+                onNavigate: onNavigate,
+                onClose: onClose,
+                onOriginalSize: onOriginalSize,
+                onRevealInFinder: onRevealInFinder,
+                onSearchInInternet: onSearchInInternet,
+                onCopyMedia: onCopyMedia,
+                onToggleImageDithering: onToggleImageDithering,
+                onToggleHalftoneDots: onToggleHalftoneDots,
+                onTogglePlayback: onTogglePlayback,
+                onOriginalScrollZoom: onOriginalScrollZoom
+            )
+        )
+    }
+}
+
+/// Installs Viewer key/scroll monitors in `makeNSView` so the first Space isn't dropped
+/// while `onAppear` is still pending.
+private struct ViewerInputMonitorHost: NSViewRepresentable {
+    var handlerEpoch: UInt64
+    var onNavigate: (Int) -> Bool
+    var onClose: () -> Void
+    var onOriginalSize: () -> Void
+    var onRevealInFinder: () -> Void
+    var onSearchInInternet: () -> Void
+    var onCopyMedia: () -> Void
+    var onToggleImageDithering: () -> Void
+    var onToggleHalftoneDots: () -> Void
+    var onTogglePlayback: () -> Bool
+    var onOriginalScrollZoom: (CGFloat) -> Bool
+
+    func makeNSView(context: Context) -> NSView {
+        context.coordinator.apply(self)
+        return HitThroughNSView()
     }
 
-    private func activate() {
-        ViewerInputBinding.activate(
-            onNavigate: onNavigate,
-            onClose: onClose,
-            onOriginalSize: onOriginalSize,
-            onRevealInFinder: onRevealInFinder,
-            onSearchInInternet: onSearchInInternet,
-            onCopyMedia: onCopyMedia,
-            onToggleImageDithering: onToggleImageDithering,
-            onToggleHalftoneDots: onToggleHalftoneDots,
-            onTogglePlayback: onTogglePlayback,
-            onOriginalScrollZoom: onOriginalScrollZoom
-        )
+    func updateNSView(_ nsView: NSView, context: Context) {
+        context.coordinator.apply(self)
+    }
+
+    static func dismantleNSView(_ nsView: NSView, coordinator: Coordinator) {
+        ViewerInputBinding.deactivate()
+    }
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+
+    final class Coordinator {
+        private var lastEpoch: UInt64?
+
+        func apply(_ source: ViewerInputMonitorHost) {
+            guard lastEpoch != source.handlerEpoch else { return }
+            lastEpoch = source.handlerEpoch
+            ViewerInputBinding.activate(
+                onNavigate: source.onNavigate,
+                onClose: source.onClose,
+                onOriginalSize: source.onOriginalSize,
+                onRevealInFinder: source.onRevealInFinder,
+                onSearchInInternet: source.onSearchInInternet,
+                onCopyMedia: source.onCopyMedia,
+                onToggleImageDithering: source.onToggleImageDithering,
+                onToggleHalftoneDots: source.onToggleHalftoneDots,
+                onTogglePlayback: source.onTogglePlayback,
+                onOriginalScrollZoom: source.onOriginalScrollZoom
+            )
+        }
     }
 }
 

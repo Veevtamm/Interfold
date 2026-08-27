@@ -40,7 +40,7 @@ struct MutedLoopingVideoView: NSViewRepresentable {
         private(set) var currentURL: URL?
         private var player: AVPlayer?
         private var endObserver: Any?
-        private var timeObserver: Any?
+        private var loopObserver: Any?
         private var statusObservation: NSKeyValueObservation?
         private weak var container: PlayerContainerView?
         private var wantsPlay = false
@@ -54,13 +54,15 @@ struct MutedLoopingVideoView: NSViewRepresentable {
             let item = AVPlayerItem(url: url)
             let player = AVPlayer(playerItem: item)
             player.isMuted = true
+            player.volume = 0
             self.player = player
             view.playerLayer.player = player
 
             statusObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
                 guard let self, item.status == .readyToPlay else { return }
                 DispatchQueue.main.async {
-                    guard self.currentURL == url else { return }
+                    guard self.currentURL == url, self.player != nil else { return }
+                    Self.disableAudioTracks(on: item)
                     self.container?.setPlaybackVisible(true)
                     if self.wantsPlay {
                         self.player?.play()
@@ -76,12 +78,13 @@ struct MutedLoopingVideoView: NSViewRepresentable {
                 self?.restart()
             }
 
-            let interval = CMTime(seconds: 0.25, preferredTimescale: 600)
-            timeObserver = player.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
-                guard let self else { return }
-                if time.seconds >= GalleryVideoLoop.seconds {
-                    self.restart()
-                }
+            // Boundary once at 10s — not a periodic currentTime poll (AudioQueue crash).
+            let loopAt = CMTime(seconds: GalleryVideoLoop.seconds, preferredTimescale: 600)
+            loopObserver = player.addBoundaryTimeObserver(
+                forTimes: [NSValue(time: loopAt)],
+                queue: .main
+            ) { [weak self] in
+                self?.restart()
             }
         }
 
@@ -97,28 +100,37 @@ struct MutedLoopingVideoView: NSViewRepresentable {
         }
 
         private func restart() {
+            guard player != nil, wantsPlay else { return }
             player?.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero)
-            if wantsPlay {
-                player?.play()
-            }
+            player?.play()
         }
 
         func tearDown() {
             statusObservation?.invalidate()
             statusObservation = nil
-            if let timeObserver, let player {
-                player.removeTimeObserver(timeObserver)
+            if let loopObserver, let player {
+                player.removeTimeObserver(loopObserver)
             }
-            timeObserver = nil
+            loopObserver = nil
             if let endObserver {
                 NotificationCenter.default.removeObserver(endObserver)
             }
             endObserver = nil
-            player?.pause()
-            player = nil
             container?.playerLayer.player = nil
             container?.setPlaybackVisible(false)
+            if let player {
+                player.pause()
+                player.replaceCurrentItem(with: nil)
+            }
+            player = nil
             currentURL = nil
+        }
+
+        /// Gallery previews are mute — drop audio so CoreMedia doesn't spawn AudioQueue.
+        private static func disableAudioTracks(on item: AVPlayerItem) {
+            for track in item.tracks where track.assetTrack?.mediaType == .audio {
+                track.isEnabled = false
+            }
         }
     }
 
@@ -275,13 +287,18 @@ struct SystemVideoPlayer: View {
     }
 }
 
+/// First click on floating Play must reach the control (window first-responder is a key sink).
+private final class FirstClickAVPlayerView: AVPlayerView {
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+}
+
 private struct SystemAVPlayerView: NSViewRepresentable {
     let url: URL
     @Binding var isPlaying: Bool
     var onReady: (URL) -> Void
 
     func makeNSView(context: Context) -> AVPlayerView {
-        let view = AVPlayerView()
+        let view = FirstClickAVPlayerView()
         view.controlsStyle = .floating
         view.videoGravity = .resizeAspect
         Self.clearBackground(of: view)
@@ -297,7 +314,7 @@ private struct SystemAVPlayerView: NSViewRepresentable {
         if context.coordinator.currentURL != url {
             context.coordinator.load(url, into: nsView, isPlaying: isPlaying)
         } else {
-            context.coordinator.applyPlaying(isPlaying, to: nsView)
+            context.coordinator.applyPlayingIfSwiftUIChanged(isPlaying, to: nsView)
         }
         Self.clearBackground(of: nsView)
     }
@@ -339,6 +356,8 @@ private struct SystemAVPlayerView: NSViewRepresentable {
         private weak var readyItem: AVPlayerItem?
         /// Avoid feedback when we drive play/pause from the binding.
         private var isApplyingPlayback = false
+        /// Last play/pause SwiftUI asked for — ignore repeats so chrome Play isn't stomped.
+        private var lastSwiftUIPlaying: Bool?
 
         func load(_ url: URL, into view: AVPlayerView, isPlaying: Bool) {
             tearDown(view, clearURL: false)
@@ -356,7 +375,7 @@ private struct SystemAVPlayerView: NSViewRepresentable {
                     guard item === self.readyItem, self.currentURL == url else { return }
                     SystemAVPlayerView.clearBackground(of: view)
                     self.onReady?(url)
-                    self.applyPlaying(isPlaying, to: view)
+                    self.syncReadyPlayback(on: view)
                 }
             }
 
@@ -371,7 +390,29 @@ private struct SystemAVPlayerView: NSViewRepresentable {
                 }
             }
 
+            lastSwiftUIPlaying = isPlaying
             applyPlaying(isPlaying, to: view)
+        }
+
+        func applyPlayingIfSwiftUIChanged(_ playing: Bool, to view: AVPlayerView) {
+            guard lastSwiftUIPlaying != playing else { return }
+            lastSwiftUIPlaying = playing
+            applyPlaying(playing, to: view)
+        }
+
+        /// Ready can land after the user already hit Play — don't force the load-time pause.
+        private func syncReadyPlayback(on view: AVPlayerView) {
+            guard let player = view.player else { return }
+            if Self.isActivelyPlaying(player) {
+                lastSwiftUIPlaying = true
+                if isPlayingBinding?.wrappedValue != true {
+                    isPlayingBinding?.wrappedValue = true
+                }
+                return
+            }
+            let wantsPlay = isPlayingBinding?.wrappedValue ?? false
+            lastSwiftUIPlaying = wantsPlay
+            applyPlaying(wantsPlay, to: view)
         }
 
         func applyPlaying(_ playing: Bool, to view: AVPlayerView) {
@@ -397,7 +438,11 @@ private struct SystemAVPlayerView: NSViewRepresentable {
             timeControlObservation?.invalidate()
             timeControlObservation = nil
             readyItem = nil
-            view.player?.pause()
+            isPlayingBinding = nil
+            if let player = view.player {
+                player.pause()
+                player.replaceCurrentItem(with: nil)
+            }
             view.player = nil
             if clearURL {
                 currentURL = nil

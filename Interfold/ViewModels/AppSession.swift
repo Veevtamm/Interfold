@@ -47,6 +47,8 @@ final class AppSession: ObservableObject {
     @Published var soundsEnabled = true
     /// macOS window fullscreen — Path leading collapses to 12 (no traffic-lights band).
     @Published var isWindowFullScreen = false
+    /// False while the app is in the background — gallery autoplay must stop.
+    @Published private(set) var isAppActive = true
 
     /// Social import mechanism for UI (parse → select → download). No chrome here.
     let importSession = ImportSession()
@@ -56,6 +58,7 @@ final class AppSession: ObservableObject {
     let galleryIndex = GalleryIndexController()
 
     private var activationObserver: NSObjectProtocol?
+    private var resignObserver: NSObjectProtocol?
     private var effectsObservation: AnyCancellable?
     private var galleryIndexObservation: AnyCancellable?
 
@@ -112,7 +115,17 @@ final class AppSession: ObservableObject {
             queue: .main
         ) { [weak self] _ in
             Task { @MainActor [weak self] in
+                self?.isAppActive = true
                 self?.refreshGalleryIfFolderChangedOnDisk()
+            }
+        }
+        resignObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didResignActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.isAppActive = false
             }
         }
     }
@@ -120,6 +133,9 @@ final class AppSession: ObservableObject {
     deinit {
         if let activationObserver {
             NotificationCenter.default.removeObserver(activationObserver)
+        }
+        if let resignObserver {
+            NotificationCenter.default.removeObserver(resignObserver)
         }
     }
 

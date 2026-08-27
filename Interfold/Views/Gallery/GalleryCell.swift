@@ -64,6 +64,13 @@ struct GalleryCell: View {
                 releasePlayback()
             }
         }
+        .onChange(of: session.isAppActive) { _, active in
+            if active {
+                refreshPlayback()
+            } else {
+                releasePlayback()
+            }
+        }
         .onChange(of: session.mode) { _, mode in
             if case .gallery = mode {
                 refreshPlayback()
@@ -166,6 +173,7 @@ struct GalleryCell: View {
     private func refreshPlayback() {
         guard case .gallery = session.mode,
               session.autoplayEnabled,
+              session.isAppActive,
               isVisible,
               item.kind == .gif || item.kind == .video else {
             if allowedToPlay {

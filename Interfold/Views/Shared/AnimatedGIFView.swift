@@ -30,6 +30,8 @@ struct AnimatedGIFView: NSViewRepresentable {
         private var timer: Timer?
         private var wantsPlay = false
 
+        override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
         override init(frame frameRect: NSRect) {
             super.init(frame: frameRect)
             imageView.imageScaling = .scaleProportionallyUpOrDown

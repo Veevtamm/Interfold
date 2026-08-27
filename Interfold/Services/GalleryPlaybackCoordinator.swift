@@ -93,8 +93,12 @@ final class GalleryPlaybackCoordinator {
     }
 
     func releaseAll() {
+        let active = playing
         playing.removeAll()
         waiting.removeAll()
+        for entry in active {
+            entry.onRevoked()
+        }
     }
 
     func isActive(_ id: String) -> Bool {

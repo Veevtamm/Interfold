@@ -157,7 +157,10 @@ final class EffectProcessedMediaNSView: NSView {
             self.endObserver = nil
         }
         stopDisplayLink()
-        player?.pause()
+        if let player {
+            player.pause()
+            player.replaceCurrentItem(with: nil)
+        }
         player = nil
         videoOutput = nil
         retainedVideoBuffer = nil

@@ -21,7 +21,13 @@ struct ViewerView: View {
     @State private var originalHoverPoint: CGPoint?
     @State private var originalCanvasSize: CGSize = .zero
     /// Space play/pause for GIF / video (video starts paused like system player).
-    @State private var isMediaPlaying = false
+    @State private var isMediaPlaying: Bool
+
+    init(session: AppSession, item: MediaItem) {
+        self.session = session
+        self.item = item
+        _isMediaPlaying = State(initialValue: Self.defaultPlaying(for: item.kind))
+    }
 
     private static let originalZoomMin: CGFloat = 0.1
     private static let originalZoomMax: CGFloat = 8
@@ -297,7 +303,6 @@ struct ViewerView: View {
             }
         )
         .onAppear {
-            isMediaPlaying = defaultPlaying(for: item.kind)
             reloadStillImageIfNeeded()
         }
         .onChange(of: item.id) { _, _ in
@@ -308,7 +313,7 @@ struct ViewerView: View {
             isDraggingOriginal = false
             isHoveringOriginal = false
             originalHoverPoint = nil
-            isMediaPlaying = defaultPlaying(for: item.kind)
+            isMediaPlaying = Self.defaultPlaying(for: item.kind)
             refreshOriginalCursor()
             reloadStillImageIfNeeded()
             // New file: drop live effect preview; if settings were open, return to list
@@ -399,8 +404,10 @@ struct ViewerView: View {
                 let size = Self.actualSizePoints(for: nsImage)
                 AnimatedGIFView(url: item.url, isPlaying: isMediaPlaying)
                     .frame(width: size.width, height: size.height)
+                    .onTapGesture { isMediaPlaying.toggle() }
             } else {
                 AnimatedGIFView(url: item.url, isPlaying: isMediaPlaying)
+                    .onTapGesture { isMediaPlaying.toggle() }
             }
         case .video:
             EmptyView()
@@ -452,6 +459,7 @@ struct ViewerView: View {
                 isPlaying: isMediaPlaying && !session.effects.isEffectPreviewActive
             )
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onTapGesture { isMediaPlaying.toggle() }
         case .video:
             SystemVideoPlayer(url: item.url, isPlaying: baseMediaPlaying)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -499,7 +507,7 @@ struct ViewerView: View {
     }
 
     /// GIF autoplays; video starts paused (same as system player chrome).
-    private func defaultPlaying(for kind: MediaKind) -> Bool {
+    private static func defaultPlaying(for kind: MediaKind) -> Bool {
         switch kind {
         case .gif:
             return true
