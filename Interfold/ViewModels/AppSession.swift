@@ -145,9 +145,7 @@ final class AppSession: ObservableObject {
 
         if previous == .importLink, panel != .importLink {
             importSession.reset()
-            if importSession.destinationFolderURL == nil {
-                importSession.destinationFolderURL = folderURL
-            }
+            useOpenFolderAsImportDestination()
         }
 
         // Closing Search clears the filename filter (panel gone → no visible query).
@@ -155,8 +153,8 @@ final class AppSession: ObservableObject {
             searchQuery = ""
         }
 
-        if panel == .importLink, importSession.destinationFolderURL == nil {
-            importSession.destinationFolderURL = folderURL
+        if panel == .importLink {
+            useOpenFolderAsImportDestination()
         }
 
         // Leaving Effects chrome entirely clears live previews + effect drafts.
@@ -255,9 +253,7 @@ final class AppSession: ObservableObject {
             setOpenPanel(nil)
         } else {
             importSession.reset()
-            if importSession.destinationFolderURL == nil {
-                importSession.destinationFolderURL = folderURL
-            }
+            useOpenFolderAsImportDestination()
         }
     }
 
@@ -493,9 +489,6 @@ final class AppSession: ObservableObject {
         if openPanel != .importLink {
             setOpenPanel(.importLink)
         }
-        if importSession.destinationFolderURL == nil {
-            importSession.destinationFolderURL = folderURL
-        }
 
         if let link = ClipboardMediaReader.supportedSocialLink() {
             importSession.selectLinkSource()
@@ -514,7 +507,7 @@ final class AppSession: ObservableObject {
         options: RemoteMediaDownloader.Options = .init()
     ) async -> [RemoteMediaDownloader.SavedFile] {
         if importSession.destinationFolderURL == nil {
-            importSession.destinationFolderURL = folderURL
+            useOpenFolderAsImportDestination()
         }
         let saved = await importSession.download(options: options)
         if !saved.isEmpty {
@@ -530,7 +523,7 @@ final class AppSession: ObservableObject {
     @discardableResult
     func saveClipboardImports() async -> [URL] {
         if importSession.destinationFolderURL == nil {
-            importSession.destinationFolderURL = folderURL
+            useOpenFolderAsImportDestination()
         }
         let saved = await importSession.saveClipboard()
         if !saved.isEmpty {
@@ -540,6 +533,11 @@ final class AppSession: ObservableObject {
             UISoundPlayer.playHover()
         }
         return saved
+    }
+
+    /// Each new Add session starts in the open gallery folder (chip can override until close).
+    private func useOpenFolderAsImportDestination() {
+        importSession.destinationFolderURL = folderURL
     }
 
     /// Destination folder for social import (defaults to open gallery folder).
