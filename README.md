@@ -69,7 +69,7 @@ In the app: **Settings → click the version** to check GitHub Releases for upda
 | `F` | Search |
 | `G` | Gallery settings (grid / sort) |
 | `T` | Toggle theme |
-| `I` | Hide / show interface |
+| `H` | Hide / show interface |
 | `S` | Sounds on / off |
 | `A` | Autoplay on / off |
 | `1`–`4` | Sort: Folders / Name / Date / Type |

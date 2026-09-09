@@ -22,7 +22,7 @@ struct AppSettingsPanel: View {
             SettingsToggleRow(
                 systemName: "inset.filled.topthird.square",
                 title: "Hide interface",
-                shortcut: "i",
+                shortcut: "H",
                 isOn: false
             ) {
                 session.toggleChromeVisible()
