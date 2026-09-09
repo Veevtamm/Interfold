@@ -20,8 +20,6 @@ enum AppKeyboardRouting {
     static let keyZ: UInt16 = 6
     static let keyC: UInt16 = 8
     static let keyV: UInt16 = 9
-    /// ISO § key (left of 1 / `kVK_ISO_Section`). Layout-independent physical key.
-    static let keySection: UInt16 = 10
     static let keyR: UInt16 = 15
     static let keyT: UInt16 = 17
     static let key1: UInt16 = 18
@@ -30,6 +28,7 @@ enum AppKeyboardRouting {
     static let key4: UInt16 = 21
     static let keyEquals: UInt16 = 24
     static let keyMinus: UInt16 = 27
+    static let keyI: UInt16 = 34
 
     /// True when a text field owns first responder (let typing through).
     static func isEditingText(in window: NSWindow?) -> Bool {
@@ -69,7 +68,7 @@ struct GalleryKeyActions {
     var onColumnsIncrease: () -> Void
 }
 
-/// Local key monitor for gallery chrome shortcuts (A / § / T / S / F / G / R random, Tab Order, ⌘V paste, sort 1–4, columns, Escape).
+/// Local key monitor for gallery chrome shortcuts (A / I / T / S / F / G / R random, Tab Order, ⌘V paste, sort 1–4, columns, Escape).
 struct GalleryKeyboardMonitor: NSViewRepresentable {
     /// First open has no folder — skip Add / Search / Grid / sort shortcuts.
     var hasOpenFolder: Bool
@@ -174,7 +173,7 @@ struct GalleryKeyboardMonitor: NSViewRepresentable {
             let action: (() -> Void)?
             switch event.keyCode {
             case AppKeyboardRouting.keyA: action = actions.onToggleAutoplay
-            case AppKeyboardRouting.keySection: action = actions.onToggleChrome
+            case AppKeyboardRouting.keyI: action = actions.onToggleChrome
             case AppKeyboardRouting.keyT: action = actions.onToggleTheme
             case AppKeyboardRouting.keyS: action = actions.onToggleSounds
             case AppKeyboardRouting.keyF:
