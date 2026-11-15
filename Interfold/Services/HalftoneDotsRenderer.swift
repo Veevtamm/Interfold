@@ -10,29 +10,16 @@ import simd
 final class HalftoneDotsRenderer {
     static let shared: HalftoneDotsRenderer? = HalftoneDotsRenderer()
 
-    /// Soft cap for live preview destination (long edge, backing pixels).
-    nonisolated static let previewMaxEdge: Int = 1920
-
-    let device: MTLDevice
-    private let commandQueue: MTLCommandQueue
+    private let metal: EffectMetalHost
     private let pipelineState: MTLRenderPipelineState
-    private let sampler: MTLSamplerState
-    private let textureLoader: MTKTextureLoader
-    private var textureCache: CVMetalTextureCache?
     private var previewDestination: MTLTexture?
 
     private init?() {
-        guard let device = MTLCreateSystemDefaultDevice(),
-              let queue = device.makeCommandQueue() else {
-            return nil
-        }
-        self.device = device
-        self.commandQueue = queue
-        self.textureLoader = MTKTextureLoader(device: device)
-        CVMetalTextureCacheCreate(nil, nil, device, nil, &textureCache)
+        guard let metal = EffectMetalHost.shared else { return nil }
+        self.metal = metal
 
         do {
-            let library = try device.makeLibrary(source: HalftoneDotsMetalSource.source, options: nil)
+            let library = try metal.device.makeLibrary(source: HalftoneDotsMetalSource.source, options: nil)
             guard let vertex = library.makeFunction(name: "halftoneDotsVertex"),
                   let fragment = library.makeFunction(name: "halftoneDotsFragment") else {
                 return nil
@@ -48,75 +35,10 @@ final class HalftoneDotsRenderer {
             descriptor.colorAttachments[0].sourceAlphaBlendFactor = .one
             descriptor.colorAttachments[0].destinationAlphaBlendFactor = .oneMinusSourceAlpha
 
-            pipelineState = try device.makeRenderPipelineState(descriptor: descriptor)
+            pipelineState = try metal.device.makeRenderPipelineState(descriptor: descriptor)
         } catch {
             return nil
         }
-
-        let samplerDescriptor = MTLSamplerDescriptor()
-        samplerDescriptor.minFilter = .linear
-        samplerDescriptor.magFilter = .linear
-        samplerDescriptor.sAddressMode = .clampToEdge
-        samplerDescriptor.tAddressMode = .clampToEdge
-        guard let sampler = device.makeSamplerState(descriptor: samplerDescriptor) else {
-            return nil
-        }
-        self.sampler = sampler
-    }
-
-    func makeTexture(from cgImage: CGImage) -> MTLTexture? {
-        try? textureLoader.newTexture(
-            cgImage: cgImage,
-            options: [
-                .SRGB: false,
-                .origin: MTKTextureLoader.Origin.topLeft,
-                .textureUsage: NSNumber(value: MTLTextureUsage.shaderRead.rawValue),
-            ]
-        )
-    }
-
-    func makeTexture(from nsImage: NSImage) -> MTLTexture? {
-        guard let cgImage = nsImage.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
-            return nil
-        }
-        return makeTexture(from: cgImage)
-    }
-
-    /// Zero-copy wrap of a pixel buffer (valid only while the buffer is retained).
-    func makeTexture(from pixelBuffer: CVPixelBuffer) -> MTLTexture? {
-        guard let textureCache else { return nil }
-        let width = CVPixelBufferGetWidth(pixelBuffer)
-        let height = CVPixelBufferGetHeight(pixelBuffer)
-        var cvTexture: CVMetalTexture?
-        let status = CVMetalTextureCacheCreateTextureFromImage(
-            nil,
-            textureCache,
-            pixelBuffer,
-            nil,
-            .bgra8Unorm,
-            width,
-            height,
-            0,
-            &cvTexture
-        )
-        guard status == kCVReturnSuccess,
-              let cvTexture,
-              let texture = CVMetalTextureGetTexture(cvTexture) else {
-            return nil
-        }
-        return texture
-    }
-
-    func makeOffscreenTexture(width: Int, height: Int) -> MTLTexture? {
-        let descriptor = MTLTextureDescriptor.texture2DDescriptor(
-            pixelFormat: .bgra8Unorm,
-            width: max(width, 1),
-            height: max(height, 1),
-            mipmapped: false
-        )
-        descriptor.usage = [.renderTarget, .shaderRead]
-        descriptor.storageMode = .shared
-        return device.makeTexture(descriptor: descriptor)
     }
 
     private func previewDestination(width: Int, height: Int) -> MTLTexture? {
@@ -125,7 +47,7 @@ final class HalftoneDotsRenderer {
            previewDestination.height == height {
             return previewDestination
         }
-        guard let texture = makeOffscreenTexture(width: width, height: height) else { return nil }
+        guard let texture = metal.makeOffscreenTexture(width: width, height: height) else { return nil }
         previewDestination = texture
         return texture
     }
@@ -172,7 +94,7 @@ final class HalftoneDotsRenderer {
             index: 0
         )
         encoder.setFragmentTexture(source, index: 0)
-        encoder.setFragmentSamplerState(sampler, index: 0)
+        encoder.setFragmentSamplerState(metal.sampler, index: 0)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         encoder.endEncoding()
     }
@@ -182,7 +104,7 @@ final class HalftoneDotsRenderer {
         destination: MTLTexture,
         settings: HalftoneDotsSettings
     ) {
-        guard let commandBuffer = commandQueue.makeCommandBuffer() else { return }
+        guard let commandBuffer = metal.commandQueue.makeCommandBuffer() else { return }
         encode(
             source: source,
             destination: destination,
@@ -193,24 +115,6 @@ final class HalftoneDotsRenderer {
         commandBuffer.waitUntilCompleted()
     }
 
-    /// Live preview into MTKView drawable.
-    func draw(
-        source: MTLTexture,
-        view: MTKView,
-        settings: HalftoneDotsSettings
-    ) {
-        guard let drawable = view.currentDrawable,
-              let commandBuffer = commandQueue.makeCommandBuffer() else { return }
-        encode(
-            source: source,
-            destination: drawable.texture,
-            settings: settings,
-            commandBuffer: commandBuffer
-        )
-        commandBuffer.present(drawable)
-        commandBuffer.commit()
-    }
-
     /// Sync path for Save / Replace export (full source resolution).
     func renderToCGImage(
         source: MTLTexture,
@@ -218,9 +122,9 @@ final class HalftoneDotsRenderer {
         height: Int,
         settings: HalftoneDotsSettings
     ) -> CGImage? {
-        guard let destination = makeOffscreenTexture(width: width, height: height) else { return nil }
+        guard let destination = metal.makeOffscreenTexture(width: width, height: height) else { return nil }
         render(source: source, destination: destination, settings: settings)
-        return Self.cgImage(from: destination)
+        return EffectMetalHost.cgImage(from: destination)
     }
 
     /// Async preview path — no main-thread GPU wait; drops are handled by the caller.
@@ -234,7 +138,7 @@ final class HalftoneDotsRenderer {
         let w = max(width, 1)
         let h = max(height, 1)
         guard let destination = previewDestination(width: w, height: h),
-              let commandBuffer = commandQueue.makeCommandBuffer() else {
+              let commandBuffer = metal.commandQueue.makeCommandBuffer() else {
             completion(nil)
             return
         }
@@ -245,7 +149,7 @@ final class HalftoneDotsRenderer {
             commandBuffer: commandBuffer
         )
         commandBuffer.addCompletedHandler { _ in
-            completion(Self.cgImage(from: destination))
+            completion(EffectMetalHost.cgImage(from: destination))
         }
         commandBuffer.commit()
     }
@@ -254,7 +158,7 @@ final class HalftoneDotsRenderer {
         _ cgImage: CGImage,
         settings: HalftoneDotsSettings
     ) -> CGImage? {
-        guard let source = makeTexture(from: cgImage) else { return nil }
+        guard let source = metal.makeTexture(from: cgImage) else { return nil }
         return renderToCGImage(
             source: source,
             width: cgImage.width,
@@ -263,48 +167,6 @@ final class HalftoneDotsRenderer {
         )
     }
 
-    static func cappedPreviewSize(width: Int, height: Int, maxEdge: Int = previewMaxEdge) -> (Int, Int) {
-        let w = max(width, 1)
-        let h = max(height, 1)
-        let edge = max(w, h)
-        guard edge > maxEdge else { return (w, h) }
-        let scale = CGFloat(maxEdge) / CGFloat(edge)
-        return (
-            max(1, Int((CGFloat(w) * scale).rounded())),
-            max(1, Int((CGFloat(h) * scale).rounded()))
-        )
-    }
-
-    private static func cgImage(from texture: MTLTexture) -> CGImage? {
-        let width = texture.width
-        let height = texture.height
-        let bytesPerRow = width * 4
-        var bytes = [UInt8](repeating: 0, count: bytesPerRow * height)
-        texture.getBytes(
-            &bytes,
-            bytesPerRow: bytesPerRow,
-            from: MTLRegionMake2D(0, 0, width, height),
-            mipmapLevel: 0
-        )
-        for i in stride(from: 0, to: bytes.count, by: 4) {
-            let b = bytes[i]
-            bytes[i] = bytes[i + 2]
-            bytes[i + 2] = b
-        }
-        let colorSpace = CGColorSpaceCreateDeviceRGB()
-        let bitmapInfo = CGBitmapInfo.byteOrder32Big.rawValue
-            | CGImageAlphaInfo.premultipliedLast.rawValue
-        guard let context = CGContext(
-            data: &bytes,
-            width: width,
-            height: height,
-            bitsPerComponent: 8,
-            bytesPerRow: bytesPerRow,
-            space: colorSpace,
-            bitmapInfo: bitmapInfo
-        ) else { return nil }
-        return context.makeImage()
-    }
 }
 
 /// Matches `HalftoneDotsMetalSource` layout (16-byte aligned float4 fields).

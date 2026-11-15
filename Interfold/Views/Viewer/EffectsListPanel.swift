@@ -13,14 +13,10 @@ struct EffectsChromePanel: View {
     @State private var choreographyTask: Task<Void, Never>?
     /// One-shot: list row click wants list→chip→settings; keyboard leaves this false.
     @State private var pendingChoreographedOpen = false
+    /// Last effects mode, so the macOS 13 `onChange` can see the previous value.
+    @State private var trackedMode: EffectsDestination = .list
 
-    private enum Mode: Equatable {
-        case list
-        case dithering
-        case halftone
-    }
-
-    private var mode: Mode {
+    private var mode: EffectsDestination {
         switch session.openPanel?.effectsDestination {
         case .dithering: return .dithering
         case .halftone: return .halftone
@@ -73,12 +69,15 @@ struct EffectsChromePanel: View {
             }
         }
         .onAppear {
+            trackedMode = mode
             // ⌘D / ⌘H (or reopen) — settings already the destination.
             if mode != .list {
                 showsSettings = true
             }
         }
-        .onChange(of: mode) { oldMode, newMode in
+        .onChange(of: mode) { newMode in
+            let oldMode = trackedMode
+            trackedMode = newMode
             handleModeChange(from: oldMode, to: newMode)
         }
         .onDisappear {
@@ -87,7 +86,7 @@ struct EffectsChromePanel: View {
         }
     }
 
-    private func handleModeChange(from oldMode: Mode, to newMode: Mode) {
+    private func handleModeChange(from oldMode: EffectsDestination, to newMode: EffectsDestination) {
         choreographyTask?.cancel()
         choreographyTask = nil
 

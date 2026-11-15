@@ -8,6 +8,8 @@ struct GalleryView: View {
     @State private var isSearchFocused = false
     @State private var isImportLinkFocused = false
     @State private var cellOptions: CellOptionsPresentation?
+    /// Last import phase, so the macOS 13 `onChange` can see the previous value.
+    @State private var trackedImportPhase: ImportSession.Phase = .idle
 
     private struct CellOptionsPresentation: Equatable {
         let item: MediaItem
@@ -18,6 +20,7 @@ struct GalleryView: View {
     init(session: AppSession) {
         self.session = session
         _importSession = ObservedObject(wrappedValue: session.importSession)
+        _trackedImportPhase = State(initialValue: session.importSession.phase)
     }
 
     var body: some View {
@@ -93,7 +96,7 @@ struct GalleryView: View {
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                         .background(session.theme.chromeFill.opacity(0.9))
-                        .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: DesignTokens.chromeCorner, style: .continuous))
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                         .padding(.trailing, DesignTokens.chromeCornerInset)
                         .padding(.bottom, DesignTokens.chromeCornerInset)
@@ -129,7 +132,7 @@ struct GalleryView: View {
                 galleryTrailingChrome
             }
         }
-        .onChange(of: session.isSearchOpen) { _, open in
+        .onChange(of: session.isSearchOpen) { open in
             if open {
                 closeCellOptions()
                 // Focus after chromeField morph — focusing mid-transition flashes the field editor.
@@ -144,7 +147,7 @@ struct GalleryView: View {
                 isSearchFocused = false
             }
         }
-        .onChange(of: session.isImportOpen) { _, open in
+        .onChange(of: session.isImportOpen) { open in
             if open {
                 closeCellOptions()
             }
@@ -152,12 +155,14 @@ struct GalleryView: View {
                 isImportLinkFocused = false
             }
         }
-        .onChange(of: session.openPanel) { _, _ in
+        .onChange(of: session.openPanel) { _ in
             if session.openPanel != nil {
                 closeCellOptions()
             }
         }
-        .onChange(of: importSession.phase) { previous, phase in
+        .onChange(of: importSession.phase) { phase in
+            let previous = trackedImportPhase
+            trackedImportPhase = phase
             // After unsupported chip dismiss → empty field; restore focus.
             guard previous == .failed, phase == .idle,
                   importSession.source == .link, session.isImportOpen else { return }

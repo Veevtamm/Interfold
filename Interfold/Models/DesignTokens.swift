@@ -22,7 +22,6 @@ enum DesignTokens {
     /// Chrome / panels body (= M).
     static let pathFontSize: CGFloat = fontMSize
     static let iconSize: CGFloat = 16
-    static let chromeGap: CGFloat = 6
 
     // MARK: Motion (emil-design-eng budgets)
 
@@ -81,9 +80,8 @@ enum DesignTokens {
     /// Import success chip exit before dismiss.
     static let importExitDuration: Double = 0.15
 
-    /// Figma: media / gallery content inset from window top (and viewer bottom)
+    /// Figma: media / gallery content inset from window top.
     static let contentTopInset: CGFloat = 52
-    static let viewerBottomInset: CGFloat = 52
     /// Viewer media-container (Figma `4606:6455`): top/bottom 64, horizontal 12.
     static let viewerMediaTopInset: CGFloat = 64
     static let viewerMediaBottomInset: CGFloat = 64
@@ -137,18 +135,14 @@ enum DesignTokens {
     static let chromeChipGap: CGFloat = 12
     static let firstOpenTitleSize: CGFloat = fontLSize
     static let firstOpenTitleLeading: CGFloat = fontLLeading
-    /// Figma Overlay (`4624:221` / First open `4667:949`): BACKGROUND_BLUR 8 (CSS ≈ half → 4px).
-    static let overlayBackdropBlurRadius: CGFloat = 8
     /// Drop / first-open scrim tint lives on `AppTheme.dropOverlayTint` (page background @ 0.2).
+    /// Figma overlay blur is 8; the scrim uses Material because a layer blur does not sample SwiftUI.
 
     // MARK: App settings panel (Figma 4606:5368 / Settings 4626:482)
 
     static let settingsPanelWidth: CGFloat = 224
-    /// Grid size card inner pad (Gallery settings); app settings shell uses `chromeShellPadding`.
-    static let settingsPanelPadding: CGFloat = 12
     static let settingsPanelCorner: CGFloat = 8
     static let settingsSegmentGap: CGFloat = 4
-    static let settingsSegmentCorner: CGFloat = 4
     /// Figma `Property`: gap 10 between icon / label / counter.
     static let settingsOptionGap: CGFloat = 10
     /// Footer «Interfold by…» / version (= Credits).
@@ -222,8 +216,6 @@ enum DesignTokens {
     static let effectsColorStripKnobHeight: CGFloat = 4
     static let effectsColorPlaneKnobSize: CGFloat = 12
     static let effectsColorEyedropperHit: CGFloat = 58
-    /// Below Effects + Options chrome: 12 + 40 + 6 (settings stack under selected chip).
-    static let effectsPanelTopInset: CGFloat = 58
     /// Panel sits left of Effects + Options chips (Figma same row).
     static var effectsPanelTrailingInset: CGFloat {
         chromeCornerInset
@@ -242,9 +234,6 @@ enum DesignTokens {
 
     static let importPanelWidth: CGFloat = 324
     static let importLinkFieldWidth: CGFloat = 284
-    /// Below chrome row when content sits under Looking up / Save Folder: 12 + 40 + 6.
-    static let importPanelTopInset: CGFloat = 58
-    static let importPreviewHeight: CGFloat = 240
     /// Gap between Save Folder and Content panels.
     static let importPanelGap: CGFloat = 6
     /// Gap inside Content: header / files / Download (Figma `4606:6157`).

@@ -5,13 +5,6 @@ enum GallerySortOrder: String, CaseIterable, Sendable, Equatable {
     case ascending
     case descending
 
-    var settingsLabel: String {
-        switch self {
-        case .ascending: return "Asc"
-        case .descending: return "Desc"
-        }
-    }
-
     var toggled: GallerySortOrder {
         switch self {
         case .ascending: return .descending

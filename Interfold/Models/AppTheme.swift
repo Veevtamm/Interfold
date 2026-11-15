@@ -99,16 +99,6 @@ enum AppTheme: String, CaseIterable, Sendable, Equatable {
         }
     }
 
-    /// Grid slider track / ticks (`#444443` light / `#dadad9` dark).
-    var chromeTrack: Color {
-        switch self {
-        case .light:
-            Color(red: 68 / 255, green: 68 / 255, blue: 67 / 255) // #444443
-        case .dark:
-            Color(red: 218 / 255, green: 218 / 255, blue: 217 / 255) // #dadad9
-        }
-    }
-
     /// Subtle fill while a gallery thumbnail loads.
     var thumbnailPlaceholder: Color {
         switch self {

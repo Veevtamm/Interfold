@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/Veevtamm/Interfold/releases/latest"><img src="https://img.shields.io/github/v/release/Veevtamm/Interfold?label=release" alt="Latest release" /></a>
-  <img src="https://img.shields.io/badge/macOS-14%2B-black" alt="macOS 14+" />
+  <img src="https://img.shields.io/badge/macOS-13%2B-black" alt="macOS 13+" />
   <img src="https://img.shields.io/badge/SwiftUI-native-black" alt="SwiftUI" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License" /></a>
 </p>
@@ -58,7 +58,7 @@ In the app: **Settings → click the version** to check GitHub Releases for upda
 
 ## Requirements
 
-- macOS **14** (Sonoma) or later  
+- macOS **13** (Ventura) or later  
 - Apple Silicon or Intel  
 
 ## Keyboard shortcuts
@@ -127,7 +127,7 @@ This builds the DMG and creates a GitHub Release (`v` + version) with `Interfold
 
 | Layer | Choice |
 |-------|--------|
-| UI | SwiftUI (macOS 14+) |
+| UI | SwiftUI (macOS 13+) |
 | Video | AVFoundation / AVKit |
 | Images / GIF | ImageIO, Core Graphics |
 | Effects | Metal |

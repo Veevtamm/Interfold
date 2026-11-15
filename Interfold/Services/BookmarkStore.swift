@@ -105,14 +105,6 @@ enum BookmarkStore {
         return list
     }
 
-    static func updateMediaCount(path: String, count: Int) -> [RecentFolderRecord] {
-        var list = loadRecent()
-        guard let index = list.firstIndex(where: { $0.path == path }) else { return list }
-        list[index].mediaCount = count
-        saveRecent(list)
-        return list
-    }
-
     static func remove(path: String) -> [RecentFolderRecord] {
         var list = loadRecent()
         list.removeAll { $0.path == path }

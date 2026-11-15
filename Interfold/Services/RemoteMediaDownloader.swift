@@ -118,7 +118,7 @@ enum RemoteMediaDownloader {
             fileName = replacingPathExtension(fileName, with: "jpg")
         }
 
-        let destination = uniqueURL(
+        let destination = MediaExtensions.uniqueURL(
             in: directory,
             preferredName: fileName,
             overwrite: options.overwriteExisting
@@ -172,22 +172,4 @@ enum RemoteMediaDownloader {
         return url.deletingPathExtension().appendingPathExtension(ext).lastPathComponent
     }
 
-    private static func uniqueURL(in directory: URL, preferredName: String, overwrite: Bool) -> URL {
-        let preferred = directory.appendingPathComponent(preferredName)
-        if overwrite || !FileManager.default.fileExists(atPath: preferred.path) {
-            return preferred
-        }
-
-        let base = preferred.deletingPathExtension().lastPathComponent
-        let ext = preferred.pathExtension
-        var index = 2
-        while true {
-            let name = ext.isEmpty ? "\(base)-\(index)" : "\(base)-\(index).\(ext)"
-            let candidate = directory.appendingPathComponent(name)
-            if !FileManager.default.fileExists(atPath: candidate.path) {
-                return candidate
-            }
-            index += 1
-        }
-    }
 }

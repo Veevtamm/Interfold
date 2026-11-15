@@ -191,7 +191,6 @@ final class AppSession: ObservableObject {
     func toggleGallerySettings() { togglePanel(.gallerySettings) }
     func toggleSearch() { togglePanel(.search) }
     func toggleImport() { togglePanel(.importLink) }
-    func togglePathMenu() { togglePanel(.pathMenu) }
     func toggleViewerOptions() { togglePanel(.viewerOptions) }
 
     /// Effects chip: open list, or close Effects chrome (clears preview).
@@ -242,22 +241,6 @@ final class AppSession: ObservableObject {
 
     func clearEffectPreviews() {
         effects.clearPreviews()
-    }
-
-    func setAppSettingsOpen(_ open: Bool) {
-        setPanel(.appSettings, open: open)
-    }
-
-    func setGallerySettingsOpen(_ open: Bool) {
-        setPanel(.gallerySettings, open: open)
-    }
-
-    func setSearchOpen(_ open: Bool) {
-        setPanel(.search, open: open)
-    }
-
-    func setImportOpen(_ open: Bool) {
-        setPanel(.importLink, open: open)
     }
 
     func setPathMenuOpen(_ open: Bool) {

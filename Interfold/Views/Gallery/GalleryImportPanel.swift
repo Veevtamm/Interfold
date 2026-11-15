@@ -53,7 +53,7 @@ struct GalleryImportPanel: View {
         .animation(panelAnimation, value: importSession.phase)
         .animation(panelAnimation, value: importSession.assets.count)
         .animation(panelAnimation, value: importSession.clipboardItems.count)
-        .onChange(of: importSession.phase) { _, phase in
+        .onChange(of: importSession.phase) { phase in
             guard phase == .finished else { return }
             Task {
                 try? await Task.sleep(nanoseconds: DesignTokens.importDismissDelayNanoseconds)
@@ -178,7 +178,7 @@ struct GalleryImportPanel: View {
 
     @ViewBuilder
     private var filesList: some View {
-        VStack(spacing: DesignTokens.importFilesGap) {
+        LazyVStack(spacing: DesignTokens.importFilesGap) {
             if importSession.phase == .failed, !isClipboard, importSession.assets.isEmpty {
                 Text(importSession.errorMessage ?? "Failed to parse link")
                     .font(.system(size: DesignTokens.searchFieldFontSize))
@@ -196,8 +196,8 @@ struct GalleryImportPanel: View {
                         onToggle: { importSession.toggleSelection(id: item.id) },
                         onTogglePreview: { importSession.togglePreviewHidden(id: item.id) },
                         onRename: { importSession.renameAsset(id: item.id, fileName: $0) }
-                    ) {
-                        ClipboardAssetPreview(item: item)
+                    ) { hovering in
+                        ClipboardAssetPreview(item: item, isPlaying: hovering)
                     }
                 }
             } else {
@@ -209,11 +209,12 @@ struct GalleryImportPanel: View {
                         onToggle: { importSession.toggleSelection(id: asset.id) },
                         onTogglePreview: { importSession.togglePreviewHidden(id: asset.id) },
                         onRename: { importSession.renameAsset(id: asset.id, fileName: $0) }
-                    ) {
+                    ) { hovering in
                         RemoteRefererImage(
                             url: asset.downloadURL,
                             referer: asset.referer,
-                            kind: asset.kind
+                            kind: asset.kind,
+                            isPlaying: hovering
                         )
                     }
                 }
@@ -265,7 +266,7 @@ private struct ImportSelectableAssetRow<Preview: View>: View {
     let onToggle: () -> Void
     let onTogglePreview: () -> Void
     let onRename: (String) -> Void
-    @ViewBuilder let preview: () -> Preview
+    @ViewBuilder let preview: (Bool) -> Preview
 
     @State private var isHovered = false
     @State private var isEditingName = false
@@ -279,7 +280,7 @@ private struct ImportSelectableAssetRow<Preview: View>: View {
     var body: some View {
         VStack(spacing: isPreviewVisible ? DesignTokens.importPreviewRowGap : 0) {
             if isPreviewVisible {
-                preview()
+                preview(isHovered)
                     .aspectRatio(1, contentMode: .fit)
                     .frame(maxWidth: .infinity)
                     .clipped()
@@ -391,13 +392,15 @@ private struct ImportSelectableAssetRow<Preview: View>: View {
 }
 
 /// Clipboard preview: in-memory data or ThumbnailCache for file URLs.
+/// GIF / video files play muted while the row is hovered.
 private struct ClipboardAssetPreview: View {
     @Environment(\.appTheme) private var theme
     let item: ClipboardMediaItem
+    var isPlaying: Bool
     @State private var previewImage: NSImage?
 
     var body: some View {
-        Group {
+        ZStack {
             if let previewImage {
                 Image(nsImage: previewImage)
                     .resizable()
@@ -406,7 +409,12 @@ private struct ClipboardAssetPreview: View {
             } else {
                 theme.chromeQuietFill
             }
+            if isPlaying, let url = item.sourceFileURL {
+                MutedKindPlayback(kind: item.kind, url: url)
+                    .transaction { $0.disablesAnimations = true }
+            }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task(id: item.id) {
             previewImage = await loadPreview()
         }

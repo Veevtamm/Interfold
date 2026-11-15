@@ -174,7 +174,7 @@ private struct SettingsVersionLabel: View {
                 case .updateAvailable(_, _, let releaseURL):
                     statusText = nil
                     isChecking = false
-                    AppUpdateChecker.open(releaseURL)
+                    NSWorkspace.shared.open(releaseURL)
                 case .upToDate:
                     showStatus("Up to date")
                 case .failed:

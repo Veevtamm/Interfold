@@ -14,6 +14,13 @@ enum EffectMediaSource: Equatable {
 enum EffectLivePreview: Equatable {
     case dithering(ImageDitheringSettings)
     case halftone(HalftoneDotsSettings)
+
+    var fileSuffix: String {
+        switch self {
+        case .dithering: return "-dithered"
+        case .halftone: return "-halftone"
+        }
+    }
 }
 
 /// Live effect preview at display resolution (async Metal) — GIF/video no longer
@@ -143,7 +150,10 @@ final class EffectProcessedMediaNSView: NSView {
         }
     }
 
+    private var gifLoadID = 0
+
     private func tearDownMedia() {
+        gifLoadID &+= 1
         renderGeneration &+= 1
         pendingRedraw = false
         isRenderInFlight = false
@@ -229,7 +239,7 @@ final class EffectProcessedMediaNSView: NSView {
                 imageView.image = nil
                 return
             }
-            let (width, height) = ImageDitheringRenderer.cappedPreviewSize(width: rawW, height: rawH)
+            let (width, height) = EffectMetalHost.cappedPreviewSize(width: rawW, height: rawH)
             // Screen-space Size → destination pixels (display-res preview).
             var previewSettings = settings
             previewSettings.size = settings.size * Double(width) / Double(fit.width)
@@ -251,7 +261,7 @@ final class EffectProcessedMediaNSView: NSView {
                 imageView.image = nil
                 return
             }
-            let (width, height) = HalftoneDotsRenderer.cappedPreviewSize(width: rawW, height: rawH)
+            let (width, height) = EffectMetalHost.cappedPreviewSize(width: rawW, height: rawH)
             renderer.renderPreviewAsync(
                 source: source,
                 width: width,
@@ -319,22 +329,38 @@ final class EffectProcessedMediaNSView: NSView {
     }
 
     private func loadGIF(url: URL) {
-        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return }
-        let count = CGImageSourceGetCount(source)
+        gifLoadID &+= 1
+        let loadID = gifLoadID
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return }
+            let count = CGImageSourceGetCount(source)
+            var images: [CGImage] = []
+            var delays: [Double] = []
+            images.reserveCapacity(count)
+            for index in 0..<count {
+                guard let image = CGImageSourceCreateImageAtIndex(source, index, nil) else { continue }
+                images.append(image)
+                delays.append(GIFFrameTiming.effectDelay(source: source, index: index))
+            }
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.gifLoadID == loadID else { return }
+                self.installGIF(images: images, delays: delays)
+            }
+        }
+    }
+
+    private func installGIF(images: [CGImage], delays: [Double]) {
         var frames: [MTLTexture] = []
-        var delays: [Double] = []
         var firstImage: NSImage?
-        for i in 0..<count {
-            guard let cg = CGImageSourceCreateImageAtIndex(source, i, nil),
-                  let texture = makeTexture(from: cg) else { continue }
+        for image in images {
+            guard let texture = makeTexture(from: image) else { continue }
             if firstImage == nil {
                 firstImage = NSImage(
-                    cgImage: cg,
-                    size: NSSize(width: cg.width, height: cg.height)
+                    cgImage: image,
+                    size: NSSize(width: image.width, height: image.height)
                 )
             }
             frames.append(texture)
-            delays.append(Self.gifDelay(source: source, index: i))
         }
         gifFrames = frames
         gifDelays = delays
@@ -436,37 +462,14 @@ final class EffectProcessedMediaNSView: NSView {
     }
 
     private func makeTexture(from image: NSImage) -> MTLTexture? {
-        switch effect {
-        case .dithering:
-            return ImageDitheringRenderer.shared?.makeTexture(from: image)
-        case .halftone:
-            return HalftoneDotsRenderer.shared?.makeTexture(from: image)
-        }
+        EffectMetalHost.shared?.makeTexture(from: image)
     }
 
     private func makeTexture(from cgImage: CGImage) -> MTLTexture? {
-        switch effect {
-        case .dithering:
-            return ImageDitheringRenderer.shared?.makeTexture(from: cgImage)
-        case .halftone:
-            return HalftoneDotsRenderer.shared?.makeTexture(from: cgImage)
-        }
+        EffectMetalHost.shared?.makeTexture(from: cgImage)
     }
 
     private func makeTexture(from pixelBuffer: CVPixelBuffer) -> MTLTexture? {
-        switch effect {
-        case .dithering:
-            return ImageDitheringRenderer.shared?.makeTexture(from: pixelBuffer)
-        case .halftone:
-            return HalftoneDotsRenderer.shared?.makeTexture(from: pixelBuffer)
-        }
-    }
-
-    private static func gifDelay(source: CGImageSource, index: Int) -> Double {
-        let props = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [CFString: Any]
-        let gif = props?[kCGImagePropertyGIFDictionary] as? [CFString: Any]
-        let unclamped = gif?[kCGImagePropertyGIFUnclampedDelayTime] as? Double
-        let clamped = gif?[kCGImagePropertyGIFDelayTime] as? Double
-        return max(unclamped ?? clamped ?? 0.1, 0.02)
+        EffectMetalHost.shared?.makeTexture(from: pixelBuffer)
     }
 }

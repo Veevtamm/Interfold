@@ -8,22 +8,24 @@ private enum GalleryVideoLoop {
     static let seconds: Double = 10
 }
 
-/// Mute gallery preview: no controls, loops first 10 seconds.
-/// Layer stays clear until the item is ready so the cell thumbnail can show through.
+/// Mute preview: no controls, loops first 10 seconds.
+/// Layer stays clear until the item is ready so the still underneath can show through.
+/// `httpHeaderFields` — remote import previews (Referer / User-Agent). Gallery files omit them.
 struct MutedLoopingVideoView: NSViewRepresentable {
     let url: URL
     var isPlaying: Bool
+    var httpHeaderFields: [String: String]? = nil
 
     func makeNSView(context: Context) -> PlayerContainerView {
         let view = PlayerContainerView()
-        context.coordinator.attach(to: view, url: url)
+        context.coordinator.attach(to: view, url: url, httpHeaderFields: httpHeaderFields)
         context.coordinator.setPlaying(isPlaying)
         return view
     }
 
     func updateNSView(_ nsView: PlayerContainerView, context: Context) {
         if context.coordinator.currentURL != url {
-            context.coordinator.attach(to: nsView, url: url)
+            context.coordinator.attach(to: nsView, url: url, httpHeaderFields: httpHeaderFields)
         }
         context.coordinator.setPlaying(isPlaying)
     }
@@ -45,13 +47,13 @@ struct MutedLoopingVideoView: NSViewRepresentable {
         private weak var container: PlayerContainerView?
         private var wantsPlay = false
 
-        func attach(to view: PlayerContainerView, url: URL) {
+        func attach(to view: PlayerContainerView, url: URL, httpHeaderFields: [String: String]?) {
             tearDown()
             container = view
             currentURL = url
             view.setPlaybackVisible(false)
 
-            let item = AVPlayerItem(url: url)
+            let item = Self.makeItem(url: url, httpHeaderFields: httpHeaderFields)
             let player = AVPlayer(playerItem: item)
             player.isMuted = true
             player.volume = 0
@@ -126,7 +128,18 @@ struct MutedLoopingVideoView: NSViewRepresentable {
             currentURL = nil
         }
 
-        /// Gallery previews are mute — drop audio so CoreMedia doesn't spawn AudioQueue.
+        private static func makeItem(url: URL, httpHeaderFields: [String: String]?) -> AVPlayerItem {
+            guard let httpHeaderFields, !httpHeaderFields.isEmpty else {
+                return AVPlayerItem(url: url)
+            }
+            let asset = AVURLAsset(
+                url: url,
+                options: ["AVURLAssetHTTPHeaderFieldsKey": httpHeaderFields]
+            )
+            return AVPlayerItem(asset: asset)
+        }
+
+        /// Previews are mute — drop audio so CoreMedia doesn't spawn AudioQueue.
         private static func disableAudioTracks(on item: AVPlayerItem) {
             for track in item.tracks where track.assetTrack?.mediaType == .audio {
                 track.isEnabled = false

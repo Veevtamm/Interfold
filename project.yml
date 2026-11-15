@@ -2,12 +2,12 @@ name: Interfold
 options:
   bundleIdPrefix: com.veevtamm
   deploymentTarget:
-    macOS: "14.0"
+    macOS: "13.0"
   createIntermediateGroups: true
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
 targets:
   Interfold:
     type: application

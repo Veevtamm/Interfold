@@ -85,11 +85,9 @@ struct ViewerView: View {
                         mediaContent
                             .allowsHitTesting(!session.effects.isEffectPreviewActive)
 
-                        if session.effects.isImageDitheringPreviewActive {
-                            ditheredMedia
-                                .transition(.identity)
-                        } else if session.effects.isHalftoneDotsPreviewActive {
-                            halftonedMedia
+                        if let preview = session.effects.livePreview {
+                            EffectProcessedMediaView(source: effectMediaSource, effect: preview)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .transition(.identity)
                         }
                     }
@@ -305,7 +303,7 @@ struct ViewerView: View {
         .onAppear {
             reloadStillImageIfNeeded()
         }
-        .onChange(of: item.id) { _, _ in
+        .onChange(of: item.id) { _ in
             zoom = 1
             pan = .zero
             panAnchor = .zero
@@ -363,7 +361,7 @@ struct ViewerView: View {
             .onAppear {
                 originalCanvasSize = geo.size
             }
-            .onChange(of: geo.size) { _, size in
+            .onChange(of: geo.size) { size in
                 originalCanvasSize = size
             }
             .onHover { hovering in
@@ -414,30 +412,12 @@ struct ViewerView: View {
         }
     }
 
-    @ViewBuilder
-    private var ditheredMedia: some View {
-        let source: EffectMediaSource = {
-            switch item.kind {
-            case .image: return .image(item.url)
-            case .gif: return .gif(item.url)
-            case .video: return .video(item.url)
-            }
-        }()
-        EffectProcessedMediaView(source: source, effect: .dithering(session.effects.imageDithering))
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    @ViewBuilder
-    private var halftonedMedia: some View {
-        let source: EffectMediaSource = {
-            switch item.kind {
-            case .image: return .image(item.url)
-            case .gif: return .gif(item.url)
-            case .video: return .video(item.url)
-            }
-        }()
-        EffectProcessedMediaView(source: source, effect: .halftone(session.effects.halftoneDots))
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+    private var effectMediaSource: EffectMediaSource {
+        switch item.kind {
+        case .image: return .image(item.url)
+        case .gif: return .gif(item.url)
+        case .video: return .video(item.url)
+        }
     }
 
     /// Pause base GIF/video while an effect preview owns playback (avoids double audio).
@@ -625,15 +605,7 @@ struct ViewerView: View {
 
     private func exportActiveEffect(_ mode: EffectMediaExporter.Mode) {
         guard !session.effects.isEffectExportInFlight else { return }
-        let effect: EffectMediaExporter.Effect?
-        if session.isHalftoneDotsOpen {
-            effect = .halftone(session.effects.halftoneDots)
-        } else if session.isImageDitheringOpen {
-            effect = .dithering(session.effects.imageDithering)
-        } else {
-            effect = nil
-        }
-        guard let effect else { return }
+        guard let effect = session.effects.livePreview else { return }
 
         session.effects.isEffectExportInFlight = true
         let mediaItem = item

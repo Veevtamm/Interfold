@@ -12,17 +12,7 @@ enum EffectMediaExporter {
         case replace
     }
 
-    enum Effect {
-        case dithering(ImageDitheringSettings)
-        case halftone(HalftoneDotsSettings)
-
-        var fileSuffix: String {
-            switch self {
-            case .dithering: return "-dithered"
-            case .halftone: return "-halftone"
-            }
-        }
-    }
+    typealias Effect = EffectLivePreview
 
     enum ExportError: Error {
         case rendererUnavailable
@@ -141,7 +131,7 @@ enum EffectMediaExporter {
                   let rendered = renderFrame(frame) else {
                 throw ExportError.loadFailed
             }
-            let delay = gifDelay(source: source, index: index)
+            let delay = GIFFrameTiming.effectDelay(source: source, index: index)
             let frameProps: [CFString: Any] = [
                 kCGImagePropertyGIFDictionary: [
                     kCGImagePropertyGIFDelayTime: delay,
@@ -333,7 +323,7 @@ enum EffectMediaExporter {
         switch effect {
         case .dithering(let settings):
             guard let renderer = ImageDitheringRenderer.shared,
-                  let texture = renderer.makeTexture(from: pixelBuffer) else { return nil }
+                  let texture = EffectMetalHost.shared?.makeTexture(from: pixelBuffer) else { return nil }
             return renderer.renderToCGImage(
                 source: texture,
                 width: width,
@@ -343,7 +333,7 @@ enum EffectMediaExporter {
             )
         case .halftone(let settings):
             guard let renderer = HalftoneDotsRenderer.shared,
-                  let texture = renderer.makeTexture(from: pixelBuffer) else { return nil }
+                  let texture = EffectMetalHost.shared?.makeTexture(from: pixelBuffer) else { return nil }
             return renderer.renderToCGImage(
                 source: texture,
                 width: width,
@@ -378,14 +368,6 @@ enum EffectMediaExporter {
     private static func jpegData(from image: CGImage) -> Data? {
         let rep = NSBitmapImageRep(cgImage: image)
         return rep.representation(using: .jpeg, properties: [.compressionFactor: 0.92])
-    }
-
-    private static func gifDelay(source: CGImageSource, index: Int) -> Double {
-        let props = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [CFString: Any]
-        let gif = props?[kCGImagePropertyGIFDictionary] as? [CFString: Any]
-        let unclamped = gif?[kCGImagePropertyGIFUnclampedDelayTime] as? Double
-        let clamped = gif?[kCGImagePropertyGIFDelayTime] as? Double
-        return max(unclamped ?? clamped ?? 0.1, 0.02)
     }
 
     private static func makePixelBuffer(

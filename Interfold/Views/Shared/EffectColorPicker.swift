@@ -54,7 +54,7 @@ struct EffectColorRow: View {
             value: isOpen
         )
         .onAppear { syncFromSIMD() }
-        .onChange(of: simd) { _, _ in
+        .onChange(of: simd) { _ in
             if !isOpen { syncFromSIMD() }
         }
     }

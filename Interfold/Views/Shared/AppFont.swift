@@ -41,10 +41,12 @@ extension View {
     func appFont(_ size: CGFloat) -> some View {
         font(AppFont.ui(size: size))
             .tracking(AppFont.tracking(for: size))
+            .lineSpacing(size == DesignTokens.fontMSize ? DesignTokens.fontMLeading - size : 0)
     }
 
     func appCreditsFont(_ size: CGFloat) -> some View {
         font(AppFont.ui(size: size))
             .tracking(AppFont.creditsTracking(for: size))
+            .lineSpacing(DesignTokens.fontCreditsLeading - size)
     }
 }

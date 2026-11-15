@@ -1,4 +1,3 @@
-import AppKit
 import Foundation
 
 /// Manual update check against GitHub Releases (no Sparkle / notarization).
@@ -48,14 +47,6 @@ enum AppUpdateChecker {
         } catch {
             return .failed
         }
-    }
-
-    static func openReleasesPage() {
-        NSWorkspace.shared.open(latestReleasePageURL)
-    }
-
-    static func open(_ url: URL) {
-        NSWorkspace.shared.open(url)
     }
 
     /// Strips a leading `v` / `V` and trims whitespace.

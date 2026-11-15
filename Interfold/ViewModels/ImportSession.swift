@@ -40,7 +40,6 @@ final class ImportSession: ObservableObject {
     @Published var savedFiles: [RemoteMediaDownloader.SavedFile] = []
     @Published var savedClipboardURLs: [URL] = []
     /// 0…1 while `phase == .downloading`
-    @Published var downloadProgress: Double = 0
     @Published var downloadedCount: Int = 0
     @Published var downloadTotal: Int = 0
     /// Asset IDs whose preview is collapsed (eye). Empty = all previews visible.
@@ -101,7 +100,6 @@ final class ImportSession: ObservableObject {
         isUnsupportedLink = false
         savedFiles = []
         savedClipboardURLs = []
-        downloadProgress = 0
         downloadedCount = 0
         downloadTotal = 0
         // Stay on `.link` — never bounce through `.menu` (avoids menu flash).
@@ -133,7 +131,6 @@ final class ImportSession: ObservableObject {
         hiddenPreviewIDs = []
         savedFiles = []
         savedClipboardURLs = []
-        downloadProgress = 0
         downloadedCount = 0
         downloadTotal = 0
 
@@ -180,27 +177,6 @@ final class ImportSession: ObservableObject {
         if phase == .finished {
             reopenForEditing()
         }
-    }
-
-    func selectAll() {
-        guard phase == .ready || phase == .finished else { return }
-        switch source {
-        case .link:
-            selectedIDs = Set(assets.map(\.id))
-        case .clipboard:
-            selectedIDs = Set(clipboardItems.map(\.id))
-        case .menu:
-            return
-        }
-        if phase == .finished {
-            reopenForEditing()
-        }
-    }
-
-    func deselectAll() {
-        guard source == .link || source == .clipboard else { return }
-        guard phase == .ready || phase == .finished else { return }
-        selectedIDs = []
     }
 
     func togglePreviewHidden(id: String) {
@@ -300,8 +276,6 @@ final class ImportSession: ObservableObject {
         savedClipboardURLs = []
         downloadTotal = selected.count
         downloadedCount = 0
-        downloadProgress = 0
-
         do {
             let saved = try await RemoteMediaDownloader.download(
                 selected,
@@ -311,12 +285,10 @@ final class ImportSession: ObservableObject {
                     Task { @MainActor in
                         self?.downloadedCount = done
                         self?.downloadTotal = total
-                        self?.downloadProgress = total == 0 ? 0 : Double(done) / Double(total)
                     }
                 }
             )
             savedFiles = saved
-            downloadProgress = 1
             downloadedCount = saved.count
             phase = .finished
             return saved
@@ -346,8 +318,6 @@ final class ImportSession: ObservableObject {
         savedClipboardURLs = []
         downloadTotal = items.count
         downloadedCount = 0
-        downloadProgress = 0
-
         do {
             let saved = try ClipboardMediaReader.save(
                 items,
@@ -356,12 +326,10 @@ final class ImportSession: ObservableObject {
                     Task { @MainActor in
                         self?.downloadedCount = done
                         self?.downloadTotal = total
-                        self?.downloadProgress = total == 0 ? 0 : Double(done) / Double(total)
                     }
                 }
             )
             savedClipboardURLs = saved
-            downloadProgress = 1
             downloadedCount = saved.count
             phase = .finished
             return saved
@@ -385,7 +353,6 @@ final class ImportSession: ObservableObject {
         isUnsupportedLink = false
         savedFiles = []
         savedClipboardURLs = []
-        downloadProgress = 0
         downloadedCount = 0
         downloadTotal = 0
     }
@@ -404,7 +371,6 @@ final class ImportSession: ObservableObject {
         isUnsupportedLink = false
         savedFiles = []
         savedClipboardURLs = []
-        downloadProgress = 0
         downloadedCount = 0
         downloadTotal = 0
         phase = .idle
@@ -479,7 +445,6 @@ final class ImportSession: ObservableObject {
         hiddenPreviewIDs = []
         savedFiles = []
         savedClipboardURLs = []
-        downloadProgress = 0
         downloadedCount = 0
         downloadTotal = 0
 

@@ -57,21 +57,21 @@ struct GalleryCell: View {
             isHovered = false
             releasePlayback()
         }
-        .onChange(of: session.autoplayEnabled) { _, _ in
+        .onChange(of: session.autoplayEnabled) { _ in
             if session.autoplayEnabled {
                 refreshPlayback()
             } else {
                 releasePlayback()
             }
         }
-        .onChange(of: session.isAppActive) { _, active in
+        .onChange(of: session.isAppActive) { active in
             if active {
                 refreshPlayback()
             } else {
                 releasePlayback()
             }
         }
-        .onChange(of: session.mode) { _, mode in
+        .onChange(of: session.mode) { mode in
             if case .gallery = mode {
                 refreshPlayback()
             } else {
@@ -80,7 +80,7 @@ struct GalleryCell: View {
                 releasePlayback()
             }
         }
-        .onChange(of: isHovered) { _, _ in
+        .onChange(of: isHovered) { _ in
             refreshPlayback()
         }
     }
@@ -112,7 +112,7 @@ struct GalleryCell: View {
             ZStack {
                 ThumbnailImageView(item: item)
                 if allowedToPlay {
-                    AnimatedGIFView(url: item.url, isPlaying: true)
+                    AnimatedGIFView(url: item.url, isPlaying: true, maxPixel: 640)
                 }
                 playMarkerOverlay
             }

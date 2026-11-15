@@ -25,7 +25,7 @@ enum ChromeCursorKind {
     }
 }
 
-/// Fallback for macOS 14: disable window cursor rects so SwiftUI redraws don't wipe `NSCursor`.
+/// Before macOS 15: disable window cursor rects so SwiftUI redraws don't wipe `NSCursor`.
 enum ChromeCursorGate {
     private static var depth = 0
 
@@ -63,7 +63,7 @@ private struct ChromeCursorModifier: ViewModifier {
                     setActive(hovering && isEnabled)
                 }
             }
-            .onChange(of: isEnabled) { _, enabled in
+            .onChange(of: isEnabled) { enabled in
                 if !enabled {
                     DispatchQueue.main.async { setActive(false) }
                 }
@@ -110,7 +110,7 @@ struct ChromePressButtonStyle: ButtonStyle {
                 ),
                 value: configuration.isPressed
             )
-            .onChange(of: configuration.isPressed) { _, isPressed in
+            .onChange(of: configuration.isPressed) { isPressed in
                 if isPressed {
                     UISoundPlayer.playPress()
                 }
@@ -264,7 +264,7 @@ struct ChromeShellButton: View {
                 displayedSystemName = systemName
             }
         }
-        .onChange(of: systemName) { _, newName in
+        .onChange(of: systemName) { newName in
             animateBaseSystemName(to: newName)
         }
         .onHover { hovering in
@@ -279,10 +279,10 @@ struct ChromeShellButton: View {
         .onDisappear {
             clearHover(animated: false)
         }
-        .onChange(of: hoverResetToken) { _, _ in
+        .onChange(of: hoverResetToken) { _ in
             clearHover(animated: true)
         }
-        .onChange(of: isEnabled) { _, enabled in
+        .onChange(of: isEnabled) { enabled in
             if !enabled {
                 clearHover(animated: false)
             }
